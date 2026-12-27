@@ -701,9 +701,83 @@ button:active { transform: scale(0.97); }
   place-items: center;
 }
 
-.cal-dow, .cal-grid {
+.cal-dow {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cal-week {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cal-week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-week-bars {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  row-gap: 3px;
+  column-gap: 0;
+  min-width: 0;
+}
+
+.cal-span-bar {
+  display: flex;
+  align-items: center;
+  min-height: 18px;
+  padding: 2px 5px;
+  font-size: 9.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 0;
+  text-align: left;
+  letter-spacing: -0.02em;
+}
+
+.cal-span-MAIN {
+  background: rgba(244, 185, 66, 0.28);
+  border-top: 2px solid var(--gold);
+  color: #FEF08A;
+}
+.cal-span-SIDE {
+  background: rgba(56, 189, 248, 0.25);
+  border-top: 2px solid var(--cyan);
+  color: #E0F2FE;
+}
+.cal-span-DAILY {
+  background: rgba(52, 211, 153, 0.25);
+  border-top: 2px solid var(--emerald);
+  color: #D1FAE5;
+}
+.cal-span-done {
+  opacity: 0.48;
+  text-decoration: line-through;
+}
+.cal-span-bar.cap-l {
+  border-top-left-radius: 6px;
+  border-bottom-left-radius: 6px;
+  margin-left: 2px;
+}
+.cal-span-bar.cap-r {
+  border-top-right-radius: 6px;
+  border-bottom-right-radius: 6px;
+  margin-right: 2px;
+}
   gap: 4px;
 }
 
@@ -1646,11 +1720,16 @@ button:active { transform: scale(0.97); }
       </div>
       <div class="grid-2">
         <div class="field">
-          <label for="fDue">마감일 (캘린더 연동)</label>
-          <input id="fDue" type="date">
+          <label for="fStart" id="lblFStart">시작일 (기간 연결)</label>
+          <input id="fStart" type="date">
         </div>
         <div class="field">
-          <label for="fLink">선행 / 연결 퀘스트</label>
+          <label for="fDue" id="lblFDue">마감일 (캘린더 연동)</label>
+          <input id="fDue" type="date">
+        </div>
+      </div>
+      <div class="field">
+        <label for="fLink">선행 / 연결 퀘스트</label>
           <select id="fLink"><option value="">연결 없음</option></select>
         </div>
       </div>
@@ -1790,6 +1869,8 @@ button:active { transform: scale(0.97); }
       saveBtn: "저장하기",
       delBtn: "삭제",
       lblFOwner: "담당 / 협업 관계",
+      lblFStart: "시작일 (기간 연결)",
+      lblFDue: "마감일 (캘린더 연동)",
       toastSaved: "새 퀘스트 등록 완료",
       toastUpdated: "퀘스트 수정 완료",
       toastDeleted: "퀘스트를 삭제했어요",
@@ -1872,6 +1953,8 @@ button:active { transform: scale(0.97); }
       saveBtn: "Save",
       delBtn: "Delete",
       lblFOwner: "Assignee / Collaborator",
+      lblFStart: "Start Date (span line)",
+      lblFDue: "Due Date (calendar)",
       toastSaved: "Quest created",
       toastUpdated: "Quest updated",
       toastDeleted: "Quest deleted",
@@ -2374,6 +2457,8 @@ button:active { transform: scale(0.97); }
     document.getElementById("lblRelMap").textContent = tr("lblRelMap");
     document.getElementById("lblAchTitle").textContent = tr("lblAchTitle");
     document.getElementById("lblFOwner").textContent = tr("lblFOwner");
+    document.getElementById("lblFStart").textContent = tr("lblFStart");
+    document.getElementById("lblFDue").textContent = tr("lblFDue");
     document.getElementById("btnDelete").textContent = tr("delBtn");
     document.querySelector("#questForm button[type='submit']").textContent = tr("saveBtn");
   }
@@ -2429,7 +2514,9 @@ button:active { transform: scale(0.97); }
 
         <div class="q-meta">
           ${q.owner ? `<span class="q-meta-item">👤 ${esc(q.owner)}</span>` : ""}
-          ${q.due ? `<span class="q-meta-item">📅 ${esc(q.due)}${!isDone && !overdue ? ` (${esc(dd)})` : ""}</span>` : ""}
+          ${(q.start && q.due && q.start < q.due)
+            ? `<span class="q-meta-item">📅 ${esc(q.start)} ~ ${esc(q.due)}${!isDone && !overdue ? ` (${esc(dd)})` : ""}</span>`
+            : q.due ? `<span class="q-meta-item">📅 ${esc(q.due)}${!isDone && !overdue ? ` (${esc(dd)})` : ""}</span>` : ""}
         </div>
 
         ${subs.length ? `
@@ -2546,7 +2633,16 @@ button:active { transform: scale(0.97); }
       const dt = q.due.replace(/-/g, "");
       lines.push("BEGIN:VEVENT");
       lines.push(`UID:rel-${q.id}@pickle`);
-      lines.push(`DTSTART;VALUE=DATE:${dt}`);
+      if (q.start && q.due && q.start < q.due) {
+        const sDt = q.start.replace(/-/g, "");
+        const endDate = new Date(q.due + "T00:00:00");
+        endDate.setDate(endDate.getDate() + 1);
+        const eDt = `${endDate.getFullYear()}${String(endDate.getMonth() + 1).padStart(2, "0")}${String(endDate.getDate()).padStart(2, "0")}`;
+        lines.push(`DTSTART;VALUE=DATE:${sDt}`);
+        lines.push(`DTEND;VALUE=DATE:${eDt}`);
+      } else {
+        lines.push(`DTSTART;VALUE=DATE:${dt}`);
+      }
       lines.push(`SUMMARY:[${q.rarity}] ${q.title.replace(/[\r\n,]/g, " ")}`);
       lines.push(`DESCRIPTION:${(q.project || "") + (q.note ? " - " + q.note : "")}`);
       lines.push("END:VEVENT");
@@ -2565,13 +2661,46 @@ button:active { transform: scale(0.97); }
     const today = todayStr();
 
     const byDate = {};
+    const rangeQuests = [];
+    const singleQuests = [];
     quests.forEach(q => {
-      if (!q.due) return;
-      if (!byDate[q.due]) byDate[q.due] = [];
-      byDate[q.due].push(q);
+      if (!q.due && !q.start) return;
+      const s = q.start && q.due ? (q.start <= q.due ? q.start : q.due) : (q.start || q.due);
+      const e = q.start && q.due ? (q.start <= q.due ? q.due : q.start) : (q.due || q.start);
+      if (s < e) {
+        rangeQuests.push({ q, s, e });
+      } else {
+        singleQuests.push({ q, d: e });
+      }
+      // Track active quests per date for the detail list below calendar
+      let cur = new Date(s + "T00:00:00");
+      const end = new Date(e + "T00:00:00");
+      let guard = 0;
+      while (cur <= end && guard < 120) {
+        const ds = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, "0")}-${String(cur.getDate()).padStart(2, "0")}`;
+        if (!byDate[ds]) byDate[ds] = [];
+        byDate[ds].push(q);
+        cur.setDate(cur.getDate() + 1);
+        guard++;
+      }
     });
 
-    const cells = [];
+    const singlesByDate = {};
+    singleQuests.forEach(({ q, d }) => {
+      if (!singlesByDate[d]) singlesByDate[d] = [];
+      singlesByDate[d].push(q);
+    });
+
+    const headWord = (title) => {
+      const clean = String(title || "").replace(/^\[[^\]]*\]\s*/, "").replace(/^[^\w가-힣]+/, "").trim();
+      if (!clean) return "퀘스트";
+      const parts = clean.split(/\s+/);
+      let word = parts[0];
+      if (word.length <= 1 && parts[1]) word = parts[0] + parts[1];
+      return word.slice(0, 5);
+    };
+
+    const allDays = [];
     for (let i = 0; i < 42; i++) {
       let y = calYear, m = calMonth, d;
       let other = false;
@@ -2589,28 +2718,51 @@ button:active { transform: scale(0.97); }
         d = i - startDow + 1;
       }
       const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const items = byDate[ds] || [];
-      const cls = ["cal-day", other ? "other" : "", ds === today ? "today" : "", ds === selectedDate ? "selected" : ""].join(" ");
-      const headWord = (title) => {
-        const clean = String(title || "").replace(/^\[[^\]]*\]\s*/, "").replace(/^[^\w가-힣]+/, "").trim();
-        if (!clean) return "퀘스트";
-        const parts = clean.split(/\s+/);
-        let word = parts[0];
-        if (word.length <= 1 && parts[1]) word = parts[0] + parts[1];
-        return word.slice(0, 5);
-      };
-      const chips = items.slice(0, 2).map(q =>
-        `<span class="cal-chip cal-chip-${q.rarity} ${q.status === "done" ? "cal-chip-done" : ""}">${esc(headWord(q.title))}</span>`
-      ).join("");
-      const more = items.length > 2 ? `<span class="cal-more">+${items.length - 2}</span>` : "";
-      cells.push(`
-        <button type="button" class="${cls}" data-date="${ds}">
-          <span class="cal-day-num">${d}</span>
-          <div class="cal-chips">${chips}${more}</div>
-        </button>
+      allDays.push({ ds, d, other });
+    }
+
+    const weeksHTML = [];
+    for (let w = 0; w < 6; w++) {
+      const wk = allDays.slice(w * 7, w * 7 + 7);
+      const wStart = wk[0].ds;
+      const wEnd = wk[6].ds;
+
+      const dayCells = wk.map(({ ds, d, other }) => {
+        const items = singlesByDate[ds] || [];
+        const cls = ["cal-day", other ? "other" : "", ds === today ? "today" : "", ds === selectedDate ? "selected" : ""].join(" ");
+        const chips = items.slice(0, 2).map(q =>
+          `<span class="cal-chip cal-chip-${q.rarity} ${q.status === "done" ? "cal-chip-done" : ""}">${esc(headWord(q.title))}</span>`
+        ).join("");
+        const more = items.length > 2 ? `<span class="cal-more">+${items.length - 2}</span>` : "";
+        return `
+          <button type="button" class="${cls}" data-date="${ds}">
+            <span class="cal-day-num">${d}</span>
+            <div class="cal-chips">${chips}${more}</div>
+          </button>
+        `;
+      }).join("");
+
+      const activeBars = rangeQuests
+        .filter(r => r.e >= wStart && r.s <= wEnd)
+        .sort((a, b) => a.s.localeCompare(b.s) || b.e.localeCompare(a.e));
+
+      const barHTML = activeBars.map(r => {
+        const colStart = r.s <= wStart ? 1 : (wk.findIndex(x => x.ds === r.s) + 1 || 1);
+        const colEnd = r.e >= wEnd ? 7 : (wk.findIndex(x => x.ds === r.e) + 1 || 7);
+        const capL = r.s >= wStart ? "cap-l" : "";
+        const capR = r.e <= wEnd ? "cap-r" : "";
+        const label = r.s >= wStart ? headWord(r.q.title) : `↳ ${headWord(r.q.title)}`;
+        return `<button type="button" class="cal-span-bar cal-span-${r.q.rarity} ${r.q.status === "done" ? "cal-span-done" : ""} ${capL} ${capR}" style="grid-column:${colStart} / ${colEnd + 1}" data-act="edit" data-id="${esc(r.q.id)}" title="${esc(r.q.title)} (${r.s} ~ ${r.e})">${esc(label)}</button>`;
+      }).join("");
+
+      weeksHTML.push(`
+        <div class="cal-week">
+          <div class="cal-week-days">${dayCells}</div>
+          ${barHTML ? `<div class="cal-week-bars">${barHTML}</div>` : ""}
+        </div>
       `);
     }
-    document.getElementById("calGrid").innerHTML = cells.join("");
+    document.getElementById("calGrid").innerHTML = weeksHTML.join("");
 
     const dayItems = byDate[selectedDate] || [];
     document.getElementById("calDayTitle").textContent = `${selectedDate} · ${dayItems.length}`;
@@ -2821,6 +2973,7 @@ button:active { transform: scale(0.97); }
     document.getElementById("fOwner").value = q ? (q.owner || "나") : "나";
     document.getElementById("fRarity").value = q ? q.rarity : "SIDE";
     document.getElementById("fStatus").value = q ? q.status : "todo";
+    document.getElementById("fStart").value = q ? (q.start || "") : "";
     document.getElementById("fDue").value = q ? (q.due || "") : (presetDate || selectedDate);
     document.getElementById("fNote").value = q ? (q.note || "") : "";
     document.getElementById("fSubs").value = q && q.subs ? q.subs.map(s => s.t).join("\n") : "";
@@ -2898,6 +3051,7 @@ button:active { transform: scale(0.97); }
       owner: document.getElementById("fOwner").value.trim() || "나",
       rarity: document.getElementById("fRarity").value,
       status: document.getElementById("fStatus").value,
+      start: document.getElementById("fStart").value,
       due: document.getElementById("fDue").value,
       linkTo: document.getElementById("fLink").value,
       note: document.getElementById("fNote").value.trim(),
