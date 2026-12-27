@@ -1115,7 +1115,7 @@ button:active { transform: scale(0.97); }
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-actions">
           <a class="link-btn" id="icsExportBtn" href="#" download="relation-quests.ics">캘린더(.ics) 내보내기</a>
-          <a class="link-btn accent" href="prompt:릴레이션 미니앱에 있는 퀘스트 일정들 확인해서 내 구글 캘린더에 반영할 항목 정리해줘">로바 캘린더 동기화</a>
+          <a class="link-btn accent" href="prompt:릴레이션 미니앱에 있는 퀘스트 일정들을 확인해서 내 캘린더에 반영할 항목을 정리해줘">캘린더 동기화 요청</a>
         </div>
       </div>
 
@@ -1252,98 +1252,98 @@ button:active { transform: scale(0.97); }
     [0, "루키"], [200, "스카우트"], [450, "엔지니어"], [800, "아키텍트"], [1300, "커맨더"], [2000, "마스터"]
   ];
 
-  // Safe initial quests (no confidential work data)
+  // Generic initial sample quests (safe for public store)
   const SEED = [
     {
       id: "q1",
-      title: "한국수력원자력 비행시연 체크",
-      project: "업무·필드",
-      owner: "나 · 시연팀",
+      title: "신규 프로젝트 기획안 초안",
+      project: "업무",
+      owner: "나 · 기획팀",
       rarity: "MAIN",
       status: "doing",
       due: "2026-12-28",
       linkTo: "",
-      note: "오전 8시 일정 (캘린더 연동 예시)",
+      note: "핵심 목표와 일정표 우선 정리",
       subs: [
-        { t: "배터리·기체 최종 점검", d: true },
-        { t: "현장 안전 체크리스트 확인", d: false },
-        { t: "비행 로그 백업", d: false }
+        { t: "요구사항 3줄 요약", d: true },
+        { t: "우선순위 매트릭스 작성", d: false },
+        { t: "팀 리뷰 공유", d: false }
       ]
     },
     {
       id: "q2",
-      title: "분대급 공격드론 컨소 화상 토의",
-      project: "업무·필드",
-      owner: "나 · 컨소시엄",
+      title: "디자인 시안 리뷰 미팅",
+      project: "업무",
+      owner: "나 · 디자인팀",
       rarity: "SIDE",
       status: "todo",
-      due: "2026-12-28",
+      due: "2026-12-29",
       linkTo: "q1",
-      note: "12:30~13:30 화상회의",
+      note: "기획안 확정 후 화면 흐름 확인",
       subs: [
-        { t: "회의 안건 3줄 요약", d: false },
-        { t: "결정 사항 기록", d: false }
+        { t: "피드백 체크리스트 준비", d: false },
+        { t: "수정 사항 정리", d: false }
       ]
     },
     {
       id: "q3",
-      title: "피지컬 AI 지원서(ROAI) 최종 검토",
-      project: "커리어",
+      title: "주간 핵심 과제 최종 점검",
+      project: "성장",
       owner: "나",
       rarity: "MAIN",
       status: "review",
-      due: "2026-12-29",
+      due: "2026-12-30",
       linkTo: "",
-      note: "PDF·복붙 초안 확인 후 지원 결정",
+      note: "완료 기준 체크 후 마감",
       subs: [
-        { t: "이력서 금지어/표기 확인", d: true },
-        { t: "희망연봉 8,000만+ 메모 확인", d: true },
-        { t: "최종 제출 여부 결정", d: false }
+        { t: "산출물 문서 검토", d: true },
+        { t: "회고 메모 작성", d: true },
+        { t: "다음 주 목표 등록", d: false }
       ]
     },
     {
       id: "q4",
-      title: "12월 카드 실적 마감 체크",
-      project: "재무·생활",
+      title: "오전 스트레칭 & 러닝 30분",
+      project: "루틴",
       owner: "나",
       rarity: "DAILY",
       status: "todo",
-      due: "2026-12-31",
+      due: "2026-12-28",
       linkTo: "",
-      note: "삼성 2구간 잔여 30,457원 · IBK 추가 확인",
+      note: "하루 시작 컨디션 관리",
       subs: [
-        { t: "삼성카드 추가 결제 여부", d: false },
-        { t: "IBK 월 실적 확인", d: false }
+        { t: "스트레칭 5분", d: false },
+        { t: "러닝 25분", d: false }
       ]
     },
     {
       id: "q5",
-      title: "개인용 AI 드론 미니 프로젝트 착수",
-      project: "개인 R&D",
-      owner: "나 · AI",
+      title: "월말 지출·영수증 정리",
+      project: "생활",
+      owner: "나",
       rarity: "SIDE",
       status: "todo",
-      due: "2027-01-03",
-      linkTo: "q3",
-      note: "로드맵 PDF 기반 ROS2/Jetson 첫 단계",
+      due: "2026-12-31",
+      linkTo: "",
+      note: "고정비·구독 항목 한눈에 확인",
       subs: [
-        { t: "Phase 0 목표 환경 확정", d: false },
-        { t: "GitHub 저장소 생성", d: false }
+        { t: "고정비 내역 체크", d: false },
+        { t: "다음 달 예산 설정", d: false }
       ]
     },
     {
       id: "q6",
-      title: "요나고 여행 준비 & 식당 예약 확인",
-      project: "재무·생활",
-      owner: "나 · 영주",
+      title: "주말 나들이 코스 정리",
+      project: "생활",
+      owner: "나 · 가족",
       rarity: "SIDE",
       status: "todo",
-      due: "2027-01-09",
+      due: "2027-01-03",
       linkTo: "",
-      note: "1/9~1/11 2박 3일",
+      note: "동선과 예약 시간 미리 체크",
       subs: [
-        { t: "날씨 예보 확인 (1/7 알림)", d: false },
-        { t: "가족탕·맛집 예약 결정", d: false }
+        { t: "장소 후보 2곳 비교", d: false },
+        { t: "예약 일정 확정", d: false }
       ]
     }
   ];
