@@ -1,0 +1,1969 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>릴레이션</title>
+<style>
+/*
+  Three worlds this page could be:
+  1. A sunlit wooden guild bulletin board pinned with paper quest scrolls
+  2. A brushed-steel aerospace cockpit checklist & flight strip rack
+  3. A dark tactical war-room quest console with glowing gold/emerald nodes
+
+  Chosen world: #3 — dark tactical command/quest console ("릴레이션").
+  It matches the user's aviation/drone/gaming taste (STRIKER ZERO) while honoring
+  structured project tracking (status stages, relation links, activity XP, calendar dates).
+  Ground: deep slate-obsidian (#0F141B), elevated card panels (#171F2A), subtle borders (#263242),
+  quest gold (#F4B942) for MAIN/XP, cyan (#38BDF8) for SIDE/links, emerald (#34D399) for CLEAR/DAILY,
+  rose (#FB7185) for overdue/urgent.
+*/
+
+:root {
+  --bg: #0F141B;
+  --surface: #161E29;
+  --surface-2: #1D2735;
+  --surface-3: #243143;
+  --line: #283548;
+  --line-strong: #394A63;
+  --text: #EEF3F9;
+  --muted: #94A3B8;
+  --dim: #64748B;
+  --gold: #F4B942;
+  --gold-soft: rgba(244, 185, 66, 0.14);
+  --cyan: #38BDF8;
+  --cyan-soft: rgba(56, 189, 248, 0.14);
+  --emerald: #34D399;
+  --emerald-soft: rgba(52, 211, 153, 0.14);
+  --violet: #A78BFA;
+  --violet-soft: rgba(167, 139, 250, 0.15);
+  --rose: #FB7185;
+  --rose-soft: rgba(251, 113, 133, 0.15);
+  --radius: 16px;
+  --radius-sm: 11px;
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  --font-display: 'Do Hyeon', 'Pretendard', system-ui, sans-serif;
+  --font-ui: 'Pretendard', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #F2F5F9;
+    --surface: #FFFFFF;
+    --surface-2: #F7F9FC;
+    --surface-3: #EBF0F6;
+    --line: #D9E2EC;
+    --line-strong: #B8C7D9;
+    --text: #102033;
+    --muted: #4A5D75;
+    --dim: #6F8299;
+    --gold: #B77900;
+    --gold-soft: rgba(183, 121, 0, 0.11);
+    --cyan: #0369A1;
+    --cyan-soft: rgba(3, 105, 161, 0.10);
+    --emerald: #047857;
+    --emerald-soft: rgba(4, 120, 87, 0.10);
+    --violet: #6D28D9;
+    --violet-soft: rgba(109, 40, 217, 0.10);
+    --rose: #BE123C;
+    --rose-soft: rgba(190, 18, 60, 0.10);
+  }
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-ui);
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  padding-bottom: calc(82px + var(--safe-b));
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  min-height: 44px;
+}
+
+button:active { transform: scale(0.97); }
+
+/* Layout shell */
+.app {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: calc(12px + var(--safe-t)) 14px 20px;
+}
+
+/* Top HUD */
+.hud {
+  background:
+    radial-gradient(120% 140% at 0% 0%, var(--gold-soft), transparent 55%),
+    radial-gradient(90% 120% at 100% 0%, var(--cyan-soft), transparent 50%),
+    var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 14px;
+}
+
+.hud-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--gold), #D97706);
+  color: #0F141B;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(244, 185, 66, 0.25);
+}
+
+.brand-title {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.hud-add {
+  background: var(--gold);
+  color: #0F141B;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 14px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hud-stats {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.lv-pill {
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 7px 11px;
+  text-align: center;
+  min-width: 64px;
+}
+
+.lv-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--gold);
+  line-height: 1.1;
+}
+
+.lv-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.xp-wrap { min-width: 0; }
+
+.xp-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.xp-row strong { color: var(--text); }
+
+.xp-track {
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold), var(--emerald));
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(.22,1,.36,1);
+}
+
+.streak-chip {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  border-radius: 12px;
+  padding: 7px 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.streak-chip span {
+  display: block;
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* Quick summary strip */
+.summary-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.sum-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.sum-val {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum-lbl {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+/* Filter bar */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.search-input {
+  width: 100%;
+  min-height: 44px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px 0 38px;
+  font-size: 14px;
+  outline: none;
+}
+
+.search-input:focus { border-color: var(--cyan); }
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dim);
+  pointer-events: none;
+}
+
+.chips {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  min-width: 0;
+}
+
+.chips::-webkit-scrollbar { display: none; }
+
+.chip {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.chip.active {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+/* Sections */
+.view { display: none; }
+.view.active { display: block; }
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 14px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.section-head strong { color: var(--text); }
+
+/* Quest cards */
+.quest-list {
+  display: grid;
+  gap: 10px;
+}
+
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+  transition: border-color 0.2s, transform 0.15s;
+}
+
+.q-card.done { opacity: 0.72; }
+.q-card:hover { border-color: var(--line-strong); }
+
+.q-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.q-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.01em;
+}
+
+.b-main { background: var(--gold-soft); color: var(--gold); }
+.b-side { background: var(--cyan-soft); color: var(--cyan); }
+.b-daily { background: var(--emerald-soft); color: var(--emerald); }
+.b-proj { background: var(--surface-3); color: var(--muted); font-weight: 600; }
+.b-status { background: var(--violet-soft); color: var(--violet); }
+.b-overdue { background: var(--rose-soft); color: var(--rose); }
+
+.q-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+}
+
+.q-card.done .q-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.q-xp {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border-radius: 8px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.q-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  align-items: center;
+}
+
+.q-meta-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Subtask progress */
+.sub-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.sub-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sub-track {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sub-fill {
+  height: 100%;
+  background: var(--cyan);
+  border-radius: 999px;
+  transition: width 0.25s;
+}
+
+.q-card.done .sub-fill { background: var(--emerald); }
+
+.sub-items {
+  display: grid;
+  gap: 4px;
+}
+
+.sub-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  width: 100%;
+  text-align: left;
+  padding: 4px 6px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.sub-btn:hover { background: var(--surface-2); }
+
+.chk {
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 1.5px solid var(--line-strong);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #0F141B;
+}
+
+.sub-btn.checked .chk {
+  background: var(--emerald);
+  border-color: var(--emerald);
+}
+
+.sub-btn.checked span {
+  text-decoration: line-through;
+  color: var(--dim);
+}
+
+/* Relations */
+.rel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 9px;
+}
+
+.rel-chip {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--cyan);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Card actions */
+.q-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.btn-act {
+  min-height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btn-primary {
+  background: var(--emerald);
+  color: #0A1412;
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-step {
+  background: var(--cyan-soft);
+  color: var(--cyan);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  flex: 1;
+  justify-content: center;
+}
+
+.btn-ghost {
+  background: var(--surface-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.btn-danger {
+  background: var(--rose-soft);
+  color: var(--rose);
+}
+
+/* Board view */
+.board-scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(250px, 82vw);
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  min-width: 0;
+}
+
+.col {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.col-cnt {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  background: var(--surface-2);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.b-card {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px;
+  text-align: left;
+  width: 100%;
+  display: block;
+}
+
+.b-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 5px 0 6px;
+  line-height: 1.3;
+}
+
+.b-card-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Calendar view */
+.cal-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px;
+}
+
+.cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.cal-month {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.cal-nav {
+  display: flex;
+  gap: 6px;
+}
+
+.cal-nav button {
+  width: 40px;
+  min-height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+}
+
+.cal-dow, .cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.cal-dow div {
+  text-align: center;
+  font-size: 11px;
+  color: var(--dim);
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.cal-day {
+  min-height: 52px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  padding: 5px 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-day.other { opacity: 0.35; }
+.cal-day.today { border-color: var(--cyan); }
+.cal-day.selected {
+  background: var(--gold-soft);
+  border-color: var(--gold);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.dots {
+  display: flex;
+  gap: 3px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.dot-MAIN { background: var(--gold); }
+.dot-SIDE { background: var(--cyan); }
+.dot-DAILY { background: var(--emerald); }
+.dot-done { opacity: 0.4; }
+
+.cal-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.link-btn {
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+}
+
+.link-btn.accent {
+  background: var(--cyan-soft);
+  border-color: rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+}
+
+/* Rank & Insights view */
+.rank-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 15px;
+}
+
+.panel-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 78px 1fr 56px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+
+.bar-track {
+  height: 10px;
+  background: var(--surface-3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ach {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px;
+  opacity: 0.48;
+}
+
+.ach.unlocked {
+  opacity: 1;
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.ach-name {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.ach-desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Relation graph box */
+.rel-map-box {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+/* Bottom nav */
+.nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 6px 8px calc(6px + var(--safe-b));
+  z-index: 40;
+}
+
+.nav button {
+  min-height: 50px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.nav button.active {
+  color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* Modal / Sheet */
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 14, 0.72);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 80;
+  padding: 12px;
+}
+
+.backdrop.open { display: flex; }
+
+.sheet {
+  width: 100%;
+  max-width: 540px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 20px;
+  padding: 18px;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.sheet-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.field {
+  margin-bottom: 11px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-height: 44px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 10px 12px;
+  font-size: 14px;
+  outline: none;
+}
+
+.field textarea { min-height: 76px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--cyan); }
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: calc(16px + var(--safe-t));
+  left: 50%;
+  transform: translateX(-50%) translateY(-20px);
+  background: var(--gold);
+  color: #0F141B;
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(.22,1,.36,1);
+  z-index: 120;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.empty {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+}
+
+/* Wide desktop layout */
+@media (min-width: 860px) {
+  body { padding-bottom: 28px; }
+  .app { padding-top: 20px; }
+  .quest-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .board-scroll {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    overflow-x: visible;
+  }
+  .rank-grid { grid-template-columns: 1.15fr 1fr; }
+  .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nav {
+    position: sticky;
+    top: 12px;
+    bottom: auto;
+    max-width: 1120px;
+    margin: 0 auto 14px;
+    border-radius: 14px;
+    border: 1px solid var(--line);
+    padding: 5px;
+  }
+  .backdrop { align-items: center; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- HUD -->
+  <header class="hud">
+    <div class="hud-top">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
+            <path d="M8.7 16.3 15.3 7.7M9 18h6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">릴레이션</div>
+          <div class="brand-sub">퀘스트 업무 · 관계 · 캘린더 연동 보드</div>
+        </div>
+      </div>
+      <button class="hud-add" id="btnNew">+ 새 퀘스트</button>
+    </div>
+
+    <div class="hud-stats">
+      <div class="lv-pill">
+        <div class="lv-num" id="lvNum">LV.1</div>
+        <div class="lv-lbl" id="rankTitle">루키</div>
+      </div>
+      <div class="xp-wrap">
+        <div class="xp-row">
+          <span>활동 점수 <strong id="xpTotal">0 XP</strong></span>
+          <span id="xpNext">다음 레벨까지 200</span>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
+      </div>
+      <div class="streak-chip">
+        <b id="streakNum">0일</b>
+        <span>연속 클리어</span>
+      </div>
+    </div>
+
+    <div class="summary-row">
+      <div class="sum-box"><div class="sum-val" id="cntTodo">0</div><div class="sum-lbl">대기</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--cyan)" id="cntDoing">0</div><div class="sum-lbl">진행 중</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--violet)" id="cntReview">0</div><div class="sum-lbl">검토</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--emerald)" id="cntDone">0</div><div class="sum-lbl">완료</div></div>
+    </div>
+  </header>
+
+  <!-- Desktop sticky nav lives cleanly inside .app visually via order? Keep fixed bottom on mobile -->
+  <main>
+    <!-- VIEW 1: QUESTS -->
+    <section class="view active" id="view-quests">
+      <div class="toolbar">
+        <div class="search-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input class="search-input" id="searchInput" type="search" placeholder="퀘스트, 프로젝트, 담당 태그 검색...">
+        </div>
+        <div class="chips" id="filterChips">
+          <button class="chip active" data-filter="ALL">전체</button>
+          <button class="chip" data-filter="OPEN">미완료</button>
+          <button class="chip" data-filter="MAIN">메인</button>
+          <button class="chip" data-filter="SIDE">서브</button>
+          <button class="chip" data-filter="DAILY">일일</button>
+          <button class="chip" data-filter="DONE">완료</button>
+        </div>
+      </div>
+      <div class="quest-list" id="questList"></div>
+    </section>
+
+    <!-- VIEW 2: RELATION BOARD -->
+    <section class="view" id="view-board">
+      <div class="section-head">
+        <span>상태 보드 (탭하면 상세 편집 · 이동)</span>
+        <strong id="boardRelCount">연결 0건</strong>
+      </div>
+      <div class="board-scroll" id="boardGrid"></div>
+    </section>
+
+    <!-- VIEW 3: CALENDAR -->
+    <section class="view" id="view-calendar">
+      <div class="cal-box">
+        <div class="cal-head">
+          <div class="cal-month" id="calMonth">2026년 12월</div>
+          <div class="cal-nav">
+            <button id="calPrev" aria-label="이전 달">‹</button>
+            <button id="calToday" style="width:auto;padding:0 10px;font-size:12px;font-weight:700">오늘</button>
+            <button id="calNext" aria-label="다음 달">›</button>
+          </div>
+        </div>
+        <div class="cal-dow">
+          <div style="color:var(--rose)">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:var(--cyan)">토</div>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-actions">
+          <a class="link-btn" id="icsExportBtn" href="#" download="relation-quests.ics">캘린더(.ics) 내보내기</a>
+          <a class="link-btn accent" href="prompt:릴레이션 미니앱에 있는 퀘스트 일정들 확인해서 내 구글 캘린더에 반영할 항목 정리해줘">로바 캘린더 동기화</a>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <span id="calDayTitle">선택한 날 일정</span>
+        <button class="chip" id="btnAddOnDay">+ 이 날짜에 추가</button>
+      </div>
+      <div class="quest-list" id="calDayList"></div>
+    </section>
+
+    <!-- VIEW 4: RANK & STATS -->
+    <section class="view" id="view-rank">
+      <div class="rank-grid">
+        <div class="panel">
+          <div class="panel-title"><span>프로젝트별 활동 점수</span><span id="statRate" style="color:var(--emerald)">0%</span></div>
+          <div id="projBars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title"><span>관계 맵 (선후행 연결)</span><span id="relEdgeBadge" style="color:var(--cyan)">0개 연결</span></div>
+          <div class="rel-map-box" id="relMap"></div>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:12px">
+        <div class="panel-title"><span>업적 배지</span><span id="achCount" style="color:var(--gold)">0 / 6</span></div>
+        <div class="badge-grid" id="achGrid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" aria-label="메인 메뉴">
+  <button class="active" data-tab="quests">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+    <span>퀘스트</span>
+  </button>
+  <button data-tab="board">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="11" y="4" width="6" height="10" rx="1"/><path d="M19 4v16"/></svg>
+    <span>보드</span>
+  </button>
+  <button data-tab="calendar">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+    <span>캘린더</span>
+  </button>
+  <button data-tab="rank">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+    <span>랭킹</span>
+  </button>
+</nav>
+
+<!-- Add/Edit Modal -->
+<div class="backdrop" id="modalBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div class="sheet-title" id="modalTitle">새 퀘스트 등록</div>
+      <button id="btnCloseModal" aria-label="닫기" style="width:40px;min-height:40px;font-size:20px;color:var(--muted)">×</button>
+    </div>
+    <form id="questForm">
+      <input type="hidden" id="fId">
+      <div class="field">
+        <label for="fTitle">퀘스트 제목</label>
+        <input id="fTitle" required placeholder="예: 기구설계 도면 검수 완료">
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fProject">프로젝트 / 그룹</label>
+          <input id="fProject" placeholder="예: 드론 업무, 커리어, 개인">
+        </div>
+        <div class="field">
+          <label for="fOwner">담당 / 협업 관계</label>
+          <input id="fOwner" placeholder="예: 나 · 개발팀">
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fRarity">등급 (XP 보상)</label>
+          <select id="fRarity">
+            <option value="MAIN">MAIN · 보스 (120 XP)</option>
+            <option value="SIDE" selected>SIDE · 서브 (60 XP)</option>
+            <option value="DAILY">DAILY · 일일 (25 XP)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fStatus">진행 단계</label>
+          <select id="fStatus">
+            <option value="todo">대기</option>
+            <option value="doing">진행 중</option>
+            <option value="review">검토</option>
+            <option value="done">완료</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="fDue">마감일 (캘린더 연동)</label>
+          <input id="fDue" type="date">
+        </div>
+        <div class="field">
+          <label for="fLink">선행 / 연결 퀘스트</label>
+          <select id="fLink"><option value="">연결 없음</option></select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fSubs">체크포인트 (줄바꿈으로 구분)</label>
+        <textarea id="fSubs" placeholder="도면 최종 확인&#10;부품 수량 체크&#10;공유 폴더 업로드"></textarea>
+      </div>
+      <div class="field">
+        <label for="fNote">메모</label>
+        <textarea id="fNote" style="min-height:54px" placeholder="링크나 참고 사항"></textarea>
+      </div>
+      <div class="q-actions">
+        <button type="button" class="btn-act btn-danger" id="btnDelete" style="display:none">삭제</button>
+        <button type="submit" class="btn-act btn-primary">저장하기</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  const PREFIX = "rel:q:";
+  const META_ORDER = "rel:order";
+  const META_STREAK = "rel:streak";
+  const META_LAST = "rel:lastDone";
+  const SEEDED_KEY = "rel:seeded:v1";
+
+  const XP_MAP = { MAIN: 120, SIDE: 60, DAILY: 25 };
+  const STATUS_LABEL = { todo: "대기", doing: "진행 중", review: "검토", done: "완료" };
+  const STATUS_ORDER = ["todo", "doing", "review", "done"];
+  const NEXT_STATUS = { todo: "doing", doing: "review", review: "done", done: "todo" };
+  const RANKS = [
+    [0, "루키"], [200, "스카우트"], [450, "엔지니어"], [800, "아키텍트"], [1300, "커맨더"], [2000, "마스터"]
+  ];
+
+  // Safe initial quests (no confidential work data)
+  const SEED = [
+    {
+      id: "q1",
+      title: "한국수력원자력 비행시연 체크",
+      project: "업무·필드",
+      owner: "나 · 시연팀",
+      rarity: "MAIN",
+      status: "doing",
+      due: "2026-12-28",
+      linkTo: "",
+      note: "오전 8시 일정 (캘린더 연동 예시)",
+      subs: [
+        { t: "배터리·기체 최종 점검", d: true },
+        { t: "현장 안전 체크리스트 확인", d: false },
+        { t: "비행 로그 백업", d: false }
+      ]
+    },
+    {
+      id: "q2",
+      title: "분대급 공격드론 컨소 화상 토의",
+      project: "업무·필드",
+      owner: "나 · 컨소시엄",
+      rarity: "SIDE",
+      status: "todo",
+      due: "2026-12-28",
+      linkTo: "q1",
+      note: "12:30~13:30 화상회의",
+      subs: [
+        { t: "회의 안건 3줄 요약", d: false },
+        { t: "결정 사항 기록", d: false }
+      ]
+    },
+    {
+      id: "q3",
+      title: "피지컬 AI 지원서(ROAI) 최종 검토",
+      project: "커리어",
+      owner: "나",
+      rarity: "MAIN",
+      status: "review",
+      due: "2026-12-29",
+      linkTo: "",
+      note: "PDF·복붙 초안 확인 후 지원 결정",
+      subs: [
+        { t: "이력서 금지어/표기 확인", d: true },
+        { t: "희망연봉 8,000만+ 메모 확인", d: true },
+        { t: "최종 제출 여부 결정", d: false }
+      ]
+    },
+    {
+      id: "q4",
+      title: "12월 카드 실적 마감 체크",
+      project: "재무·생활",
+      owner: "나",
+      rarity: "DAILY",
+      status: "todo",
+      due: "2026-12-31",
+      linkTo: "",
+      note: "삼성 2구간 잔여 30,457원 · IBK 추가 확인",
+      subs: [
+        { t: "삼성카드 추가 결제 여부", d: false },
+        { t: "IBK 월 실적 확인", d: false }
+      ]
+    },
+    {
+      id: "q5",
+      title: "개인용 AI 드론 미니 프로젝트 착수",
+      project: "개인 R&D",
+      owner: "나 · AI",
+      rarity: "SIDE",
+      status: "todo",
+      due: "2027-01-03",
+      linkTo: "q3",
+      note: "로드맵 PDF 기반 ROS2/Jetson 첫 단계",
+      subs: [
+        { t: "Phase 0 목표 환경 확정", d: false },
+        { t: "GitHub 저장소 생성", d: false }
+      ]
+    },
+    {
+      id: "q6",
+      title: "요나고 여행 준비 & 식당 예약 확인",
+      project: "재무·생활",
+      owner: "나 · 영주",
+      rarity: "SIDE",
+      status: "todo",
+      due: "2027-01-09",
+      linkTo: "",
+      note: "1/9~1/11 2박 3일",
+      subs: [
+        { t: "날씨 예보 확인 (1/7 알림)", d: false },
+        { t: "가족탕·맛집 예약 결정", d: false }
+      ]
+    }
+  ];
+
+  // Storage helpers (key-per-item so concurrent updates don't clobber)
+  function getOrder() {
+    try { return JSON.parse(localStorage.getItem(META_ORDER) || "[]"); } catch { return []; }
+  }
+  function saveOrder(arr) { localStorage.setItem(META_ORDER, JSON.stringify(arr)); }
+
+  function loadQuest(id) {
+    try {
+      const raw = localStorage.getItem(PREFIX + id);
+      return raw ? JSON.parse(raw) : null;
+    } catch { return null; }
+  }
+  function saveQuest(q) {
+    localStorage.setItem(PREFIX + q.id, JSON.stringify(q));
+  }
+  function deleteQuestStorage(id) {
+    localStorage.removeItem(PREFIX + id);
+    saveOrder(getOrder().filter(x => x !== id));
+  }
+
+  function ensureSeed() {
+    if (localStorage.getItem(SEEDED_KEY)) return;
+    const ids = [];
+    SEED.forEach(q => {
+      if (!localStorage.getItem(PREFIX + q.id)) {
+        saveQuest(q);
+      }
+      ids.push(q.id);
+    });
+    if (!getOrder().length) saveOrder(ids);
+    localStorage.setItem(SEEDED_KEY, "1");
+  }
+
+  function getAllQuests() {
+    const order = getOrder();
+    const out = [];
+    const seen = new Set();
+    order.forEach(id => {
+      const q = loadQuest(id);
+      if (q) { out.push(q); seen.add(id); }
+    });
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith(PREFIX)) {
+        const id = k.slice(PREFIX.length);
+        if (!seen.has(id)) {
+          const q = loadQuest(id);
+          if (q) out.push(q);
+        }
+      }
+    }
+    return out;
+  }
+
+  function todayStr() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${y}-${m}-${day}`;
+  }
+
+  function questXP(q) {
+    const base = XP_MAP[q.rarity] || 60;
+    if (q.status === "done") return base;
+    if (q.subs && q.subs.length) {
+      const done = q.subs.filter(s => s.d).length;
+      return Math.round(base * 0.4 * (done / q.subs.length));
+    }
+    return 0;
+  }
+
+  function totalXP(quests) {
+    return quests.reduce((sum, q) => sum + questXP(q), 0);
+  }
+
+  function levelInfo(xp) {
+    const step = 200;
+    const lv = Math.floor(xp / step) + 1;
+    const inLv = xp % step;
+    let rank = RANKS[0][1];
+    for (const [min, name] of RANKS) {
+      if (xp >= min) rank = name;
+    }
+    return { lv, inLv, need: step - inLv, pct: Math.min(100, (inLv / step) * 100), rank };
+  }
+
+  function recordDoneStreak() {
+    const t = todayStr();
+    const last = localStorage.getItem(META_LAST) || "";
+    let streak = Number(localStorage.getItem(META_STREAK) || "0");
+    if (last === t) return streak;
+    if (last) {
+      const diff = (new Date(t) - new Date(last)) / 86400000;
+      streak = diff <= 1.5 ? streak + 1 : 1;
+    } else {
+      streak = 1;
+    }
+    localStorage.setItem(META_STREAK, String(streak));
+    localStorage.setItem(META_LAST, t);
+    return streak;
+  }
+
+  // Optional subtle chime (guarded for older iOS WebView)
+  function playChime(clear) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = clear ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(clear ? 523.25 : 440, ctx.currentTime);
+      if (clear) osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.14);
+      g.gain.setValueAtTime(0.08, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (clear ? 0.28 : 0.12));
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + 0.3);
+    } catch {}
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 1800);
+  }
+
+  // UI state (device-only in sessionStorage)
+  let currentTab = sessionStorage.getItem("rel:tab") || "quests";
+  let currentFilter = sessionStorage.getItem("rel:filter") || "ALL";
+  let calYear = new Date().getFullYear();
+  let calMonth = new Date().getMonth();
+  let selectedDate = todayStr();
+
+  function esc(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function ddayLabel(due, isDone) {
+    if (!due) return "";
+    if (isDone) return due;
+    const diff = Math.round((new Date(due + "T00:00:00") - new Date(todayStr() + "T00:00:00")) / 86400000);
+    if (diff < 0) return `D+${Math.abs(diff)} 지연`;
+    if (diff === 0) return "D-DAY";
+    return `D-${diff}`;
+  }
+
+  function isOverdue(q) {
+    return q.status !== "done" && q.due && q.due < todayStr();
+  }
+
+  function renderHUD(quests) {
+    const xp = totalXP(quests);
+    const info = levelInfo(xp);
+    document.getElementById("lvNum").textContent = `LV.${info.lv}`;
+    document.getElementById("rankTitle").textContent = info.rank;
+    document.getElementById("xpTotal").textContent = `${xp} XP`;
+    document.getElementById("xpNext").textContent = `다음 레벨까지 ${info.need}`;
+    document.getElementById("xpFill").style.width = `${info.pct}%`;
+    document.getElementById("streakNum").textContent = `${localStorage.getItem(META_STREAK) || 0}일`;
+
+    document.getElementById("cntTodo").textContent = quests.filter(q => q.status === "todo").length;
+    document.getElementById("cntDoing").textContent = quests.filter(q => q.status === "doing").length;
+    document.getElementById("cntReview").textContent = quests.filter(q => q.status === "review").length;
+    document.getElementById("cntDone").textContent = quests.filter(q => q.status === "done").length;
+  }
+
+  function questCardHTML(q, byId) {
+    const isDone = q.status === "done";
+    const rarityCls = q.rarity === "MAIN" ? "b-main" : q.rarity === "DAILY" ? "b-daily" : "b-side";
+    const subs = q.subs || [];
+    const doneSubs = subs.filter(s => s.d).length;
+    const subPct = subs.length ? Math.round((doneSubs / subs.length) * 100) : 0;
+    const linked = q.linkTo && byId[q.linkTo] ? byId[q.linkTo] : null;
+    const overdue = isOverdue(q);
+    const dd = ddayLabel(q.due, isDone);
+
+    const stepLabel = q.status === "todo" ? "수락 · 시작" :
+      q.status === "doing" ? "검토로 이동" :
+      q.status === "review" ? `클리어 (+${XP_MAP[q.rarity]} XP)` : "다시 열기";
+
+    return `
+      <article class="q-card ${isDone ? "done" : ""}" id="card-${esc(q.id)}">
+        <div class="q-top">
+          <div style="min-width:0">
+            <div class="q-badges">
+              <span class="badge ${rarityCls}">${q.rarity}</span>
+              <span class="badge b-status">${STATUS_LABEL[q.status]}</span>
+              ${q.project ? `<span class="badge b-proj">${esc(q.project)}</span>` : ""}
+              ${overdue ? `<span class="badge b-overdue">${esc(dd)}</span>` : ""}
+            </div>
+            <h3 class="q-title">${esc(q.title)}</h3>
+          </div>
+          <div class="q-xp">+${XP_MAP[q.rarity]} XP</div>
+        </div>
+
+        <div class="q-meta">
+          ${q.owner ? `<span class="q-meta-item">👤 ${esc(q.owner)}</span>` : ""}
+          ${q.due ? `<span class="q-meta-item">📅 ${esc(q.due)}${!isDone && !overdue ? ` (${esc(dd)})` : ""}</span>` : ""}
+        </div>
+
+        ${subs.length ? `
+          <div class="sub-wrap">
+            <div class="sub-bar-row">
+              <span>체크포인트</span>
+              <div class="sub-track"><div class="sub-fill" style="width:${subPct}%"></div></div>
+              <span>${doneSubs}/${subs.length}</span>
+            </div>
+            <div class="sub-items">
+              ${subs.map((s, idx) => `
+                <button type="button" class="sub-btn ${s.d ? "checked" : ""}" data-act="sub" data-id="${esc(q.id)}" data-idx="${idx}">
+                  <div class="chk">${s.d ? "✓" : ""}</div>
+                  <span>${esc(s.t)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        ${linked ? `
+          <div class="rel-row">
+            <button type="button" class="rel-chip" data-act="jump" data-target="${esc(linked.id)}">↳ 선행: ${esc(linked.title)}</button>
+          </div>
+        ` : ""}
+
+        <div class="q-actions">
+          <button type="button" class="btn-act ${q.status === "review" ? "btn-primary" : "btn-step"}" data-act="step" data-id="${esc(q.id)}">${stepLabel}</button>
+          <button type="button" class="btn-act btn-ghost" data-act="edit" data-id="${esc(q.id)}">편집</button>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderQuests(quests, byId) {
+    const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const list = quests.filter(q => {
+      if (currentFilter === "OPEN" && q.status === "done") return false;
+      if (currentFilter === "DONE" && q.status !== "done") return false;
+      if (["MAIN", "SIDE", "DAILY"].includes(currentFilter) && q.rarity !== currentFilter) return false;
+      if (kw) {
+        const hay = `${q.title} ${q.project} ${q.owner} ${q.note}`.toLowerCase();
+        if (!hay.includes(kw)) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      if ((a.status === "done") !== (b.status === "done")) return a.status === "done" ? 1 : -1;
+      const ad = a.due || "9999-12-31";
+      const bd = b.due || "9999-12-31";
+      return ad.localeCompare(bd);
+    });
+
+    const el = document.getElementById("questList");
+    if (!list.length) {
+      el.innerHTML = `<div class="empty">조건에 맞는 퀘스트가 없어요.<br>상단 <b>+ 새 퀘스트</b>로 바로 추가해 보세요!</div>`;
+      return;
+    }
+    el.innerHTML = list.map(q => questCardHTML(q, byId)).join("");
+  }
+
+  function renderBoard(quests, byId) {
+    const relCount = quests.filter(q => q.linkTo && byId[q.linkTo]).length;
+    document.getElementById("boardRelCount").textContent = `연결 ${relCount}건`;
+
+    const grid = document.getElementById("boardGrid");
+    grid.innerHTML = STATUS_ORDER.map(st => {
+      const items = quests.filter(q => q.status === st);
+      return `
+        <div class="col">
+          <div class="col-head">
+            <span>${STATUS_LABEL[st]}</span>
+            <span class="col-cnt">${items.length}</span>
+          </div>
+          ${items.length ? items.map(q => {
+            const cls = q.rarity === "MAIN" ? "b-main" : q.rarity === "DAILY" ? "b-daily" : "b-side";
+            const hasLink = q.linkTo && byId[q.linkTo];
+            return `
+              <button type="button" class="b-card" data-act="edit" data-id="${esc(q.id)}">
+                <div class="q-badges" style="margin:0">
+                  <span class="badge ${cls}">${q.rarity}</span>
+                  ${hasLink ? `<span class="badge b-proj">↳ 연결</span>` : ""}
+                </div>
+                <div class="b-card-title">${esc(q.title)}</div>
+                <div class="b-card-foot">
+                  <span>${esc(q.due || "날짜 미정")}</span>
+                  <span style="color:var(--gold);font-family:var(--font-mono)">+${XP_MAP[q.rarity]}</span>
+                </div>
+              </button>
+            `;
+          }).join("") : `<div style="font-size:12px;color:var(--dim);padding:12px 4px;text-align:center">비어 있음</div>`}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function buildICS(quests) {
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Relation MiniApp//KO",
+      "CALSCALE:GREGORIAN"
+    ];
+    quests.filter(q => q.due).forEach(q => {
+      const dt = q.due.replace(/-/g, "");
+      lines.push("BEGIN:VEVENT");
+      lines.push(`UID:rel-${q.id}@pickle`);
+      lines.push(`DTSTART;VALUE=DATE:${dt}`);
+      lines.push(`SUMMARY:[${q.rarity}] ${q.title.replace(/[\r\n,]/g, " ")}`);
+      lines.push(`DESCRIPTION:${(q.project || "") + (q.note ? " - " + q.note : "")}`);
+      lines.push("END:VEVENT");
+    });
+    lines.push("END:VCALENDAR");
+    return new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
+  }
+
+  let lastIcsUrl = null;
+  function renderCalendar(quests, byId) {
+    document.getElementById("calMonth").textContent = `${calYear}년 ${calMonth + 1}월`;
+    const first = new Date(calYear, calMonth, 1);
+    const startDow = first.getDay();
+    const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+    const prevDays = new Date(calYear, calMonth, 0).getDate();
+    const today = todayStr();
+
+    const byDate = {};
+    quests.forEach(q => {
+      if (!q.due) return;
+      if (!byDate[q.due]) byDate[q.due] = [];
+      byDate[q.due].push(q);
+    });
+
+    const cells = [];
+    for (let i = 0; i < 42; i++) {
+      let y = calYear, m = calMonth, d;
+      let other = false;
+      if (i < startDow) {
+        d = prevDays - startDow + i + 1;
+        m = calMonth - 1;
+        if (m < 0) { m = 11; y--; }
+        other = true;
+      } else if (i >= startDow + daysInMonth) {
+        d = i - startDow - daysInMonth + 1;
+        m = calMonth + 1;
+        if (m > 11) { m = 0; y++; }
+        other = true;
+      } else {
+        d = i - startDow + 1;
+      }
+      const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+      const items = byDate[ds] || [];
+      const cls = ["cal-day", other ? "other" : "", ds === today ? "today" : "", ds === selectedDate ? "selected" : ""].join(" ");
+      cells.push(`
+        <button type="button" class="${cls}" data-date="${ds}">
+          <span>${d}</span>
+          <div class="dots">${items.slice(0, 4).map(q => `<i class="dot dot-${q.rarity} ${q.status === "done" ? "dot-done" : ""}"></i>`).join("")}</div>
+        </button>
+      `);
+    }
+    document.getElementById("calGrid").innerHTML = cells.join("");
+
+    const dayItems = byDate[selectedDate] || [];
+    document.getElementById("calDayTitle").textContent = `${selectedDate} · ${dayItems.length}건`;
+    const listEl = document.getElementById("calDayList");
+    listEl.innerHTML = dayItems.length
+      ? dayItems.map(q => questCardHTML(q, byId)).join("")
+      : `<div class="empty">이 날짜에 잡힌 퀘스트가 없어요.</div>`;
+
+    if (lastIcsUrl) URL.revokeObjectURL(lastIcsUrl);
+    lastIcsUrl = URL.createObjectURL(buildICS(quests));
+    document.getElementById("icsExportBtn").href = lastIcsUrl;
+  }
+
+  function renderRank(quests, byId) {
+    const doneCnt = quests.filter(q => q.status === "done").length;
+    const rate = quests.length ? Math.round((doneCnt / quests.length) * 100) : 0;
+    document.getElementById("statRate").textContent = `완료율 ${rate}%`;
+
+    const projMap = {};
+    quests.forEach(q => {
+      const k = q.project || "미분류";
+      if (!projMap[k]) projMap[k] = { xp: 0, max: 0 };
+      projMap[k].xp += questXP(q);
+      projMap[k].max += XP_MAP[q.rarity] || 60;
+    });
+    const projEntries = Object.entries(projMap).sort((a, b) => b[1].max - a[1].max);
+    const colors = ["var(--gold)", "var(--cyan)", "var(--emerald)", "var(--violet)", "var(--rose)"];
+    document.getElementById("projBars").innerHTML = projEntries.map(([name, val], i) => {
+      const pct = val.max ? Math.round((val.xp / val.max) * 100) : 0;
+      return `
+        <div class="bar-row">
+          <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${colors[i % colors.length]}"></div></div>
+          <span style="text-align:right;font-family:var(--font-mono);color:var(--muted)">${val.xp}/${val.max}</span>
+        </div>
+      `;
+    }).join("") || `<div style="font-size:12px;color:var(--dim)">데이터 없음</div>`;
+
+    // Relation SVG graph (clean node list)
+    const edges = quests.filter(q => q.linkTo && byId[q.linkTo]);
+    document.getElementById("relEdgeBadge").textContent = `${edges.length}개 연결`;
+    document.getElementById("relMap").innerHTML = edges.length
+      ? edges.map(e => `
+          <div style="display:flex;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:12px">
+            <span style="color:var(--cyan);font-weight:700;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(byId[e.linkTo].title)}</span>
+            <span style="color:var(--gold)">→</span>
+            <span style="font-weight:700;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.title)}</span>
+          </div>
+        `).join("")
+      : `<div style="font-size:12px;color:var(--dim);text-align:center;padding:12px">퀘스트 편집에서 선행 퀘스트를 연결하면 여기에 관계도가 그려져요.</div>`;
+
+    // Achievements
+    const xp = totalXP(quests);
+    const streak = Number(localStorage.getItem(META_STREAK) || "0");
+    const achs = [
+      { n: "첫 클리어", d: "퀘스트 1개 완료", ok: doneCnt >= 1 },
+      { n: "관계의 설계자", d: "선행 연결 2건 이상", ok: edges.length >= 2 },
+      { n: "보스 사냥꾼", d: "MAIN 퀘스트 완료", ok: quests.some(q => q.rarity === "MAIN" && q.status === "done") },
+      { n: "연속 3일", d: "3일 연속 클리어", ok: streak >= 3 },
+      { n: "XP 300 돌파", d: "활동 점수 300+", ok: xp >= 300 },
+      { n: "완벽주의", d: "전체 완료율 80%+", ok: quests.length > 0 && rate >= 80 }
+    ];
+    const unlocked = achs.filter(a => a.ok).length;
+    document.getElementById("achCount").textContent = `${unlocked} / ${achs.length}`;
+    document.getElementById("achGrid").innerHTML = achs.map(a => `
+      <div class="ach ${a.ok ? "unlocked" : ""}">
+        <div class="ach-name">${a.ok ? "★ " : ""}${esc(a.n)}</div>
+        <div class="ach-desc">${esc(a.d)}</div>
+      </div>
+    `).join("");
+  }
+
+  function renderAll() {
+    const quests = getAllQuests();
+    const byId = Object.fromEntries(quests.map(q => [q.id, q]));
+    renderHUD(quests);
+    renderQuests(quests, byId);
+    renderBoard(quests, byId);
+    renderCalendar(quests, byId);
+    renderRank(quests, byId);
+  }
+
+  function switchTab(tab) {
+    currentTab = tab;
+    sessionStorage.setItem("rel:tab", tab);
+    document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+    document.getElementById(`view-${tab}`).classList.add("active");
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  }
+
+  // Modal helpers
+  function openModal(q, presetDate) {
+    const all = getAllQuests();
+    document.getElementById("modalTitle").textContent = q ? "퀘스트 편집" : "새 퀘스트 등록";
+    document.getElementById("fId").value = q ? q.id : "";
+    document.getElementById("fTitle").value = q ? q.title : "";
+    document.getElementById("fProject").value = q ? (q.project || "") : "";
+    document.getElementById("fOwner").value = q ? (q.owner || "나") : "나";
+    document.getElementById("fRarity").value = q ? q.rarity : "SIDE";
+    document.getElementById("fStatus").value = q ? q.status : "todo";
+    document.getElementById("fDue").value = q ? (q.due || "") : (presetDate || selectedDate);
+    document.getElementById("fNote").value = q ? (q.note || "") : "";
+    document.getElementById("fSubs").value = q && q.subs ? q.subs.map(s => s.t).join("\n") : "";
+
+    const linkSel = document.getElementById("fLink");
+    linkSel.innerHTML = `<option value="">연결 없음</option>` +
+      all.filter(x => !q || x.id !== q.id).map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("");
+    linkSel.value = q && q.linkTo ? q.linkTo : "";
+
+    document.getElementById("btnDelete").style.display = q ? "inline-flex" : "none";
+    document.getElementById("modalBackdrop").classList.add("open");
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  // Events
+  document.querySelectorAll(".nav button").forEach(btn => {
+    btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+  });
+
+  document.getElementById("filterChips").addEventListener("click", e => {
+    const b = e.target.closest(".chip");
+    if (!b) return;
+    currentFilter = b.dataset.filter;
+    sessionStorage.setItem("rel:filter", currentFilter);
+    document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c === b));
+    renderAll();
+  });
+
+  document.getElementById("searchInput").addEventListener("input", renderAll);
+  document.getElementById("btnNew").addEventListener("click", () => openModal(null));
+  document.getElementById("btnAddOnDay").addEventListener("click", () => openModal(null, selectedDate));
+  document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+  document.getElementById("modalBackdrop").addEventListener("click", e => {
+    if (e.target.id === "modalBackdrop") closeModal();
+  });
+
+  document.getElementById("calPrev").addEventListener("click", () => {
+    calMonth--; if (calMonth < 0) { calMonth = 11; calYear--; } renderAll();
+  });
+  document.getElementById("calNext").addEventListener("click", () => {
+    calMonth++; if (calMonth > 11) { calMonth = 0; calYear++; } renderAll();
+  });
+  document.getElementById("calToday").addEventListener("click", () => {
+    const n = new Date(); calYear = n.getFullYear(); calMonth = n.getMonth(); selectedDate = todayStr(); renderAll();
+  });
+  document.getElementById("calGrid").addEventListener("click", e => {
+    const btn = e.target.closest("[data-date]");
+    if (!btn) return;
+    selectedDate = btn.dataset.date;
+    renderAll();
+  });
+
+  document.getElementById("questForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const id = document.getElementById("fId").value || `q${Date.now()}`;
+    const existing = loadQuest(id);
+    const lines = document.getElementById("fSubs").value.split("\n").map(s => s.trim()).filter(Boolean);
+    const prevDoneMap = {};
+    if (existing && existing.subs) existing.subs.forEach(s => prevDoneMap[s.t] = s.d);
+
+    const q = {
+      id,
+      title: document.getElementById("fTitle").value.trim(),
+      project: document.getElementById("fProject").value.trim() || "일반",
+      owner: document.getElementById("fOwner").value.trim() || "나",
+      rarity: document.getElementById("fRarity").value,
+      status: document.getElementById("fStatus").value,
+      due: document.getElementById("fDue").value,
+      linkTo: document.getElementById("fLink").value,
+      note: document.getElementById("fNote").value.trim(),
+      subs: lines.map(t => ({ t, d: Boolean(prevDoneMap[t]) }))
+    };
+    saveQuest(q);
+    const order = getOrder();
+    if (!order.includes(id)) { order.push(id); saveOrder(order); }
+    if (q.status === "done" && (!existing || existing.status !== "done")) {
+      recordDoneStreak();
+      playChime(true);
+      showToast(`퀘스트 클리어! +${XP_MAP[q.rarity]} XP`);
+    } else {
+      playChime(false);
+      showToast(existing ? "퀘스트 수정 완료" : "새 퀘스트 등록 완료");
+    }
+    closeModal();
+    renderAll();
+  });
+
+  document.getElementById("btnDelete").addEventListener("click", () => {
+    const id = document.getElementById("fId").value;
+    if (!id) return;
+    deleteQuestStorage(id);
+    closeModal();
+    showToast("퀘스트를 삭제했어요");
+    renderAll();
+  });
+
+  // Delegated actions for quest cards & board cards
+  document.addEventListener("click", e => {
+    const btn = e.target.closest("[data-act]");
+    if (!btn) return;
+    const act = btn.dataset.act;
+    const id = btn.dataset.id;
+
+    if (act === "edit") {
+      const q = loadQuest(id);
+      if (q) openModal(q);
+    } else if (act === "sub") {
+      const q = loadQuest(id);
+      if (!q || !q.subs) return;
+      const idx = Number(btn.dataset.idx);
+      q.subs[idx].d = !q.subs[idx].d;
+      saveQuest(q);
+      playChime(false);
+      renderAll();
+    } else if (act === "step") {
+      const q = loadQuest(id);
+      if (!q) return;
+      q.status = NEXT_STATUS[q.status] || "doing";
+      saveQuest(q);
+      if (q.status === "done") {
+        recordDoneStreak();
+        playChime(true);
+        showToast(`CLEAR! +${XP_MAP[q.rarity]} XP`);
+      } else {
+        playChime(false);
+        showToast(`${STATUS_LABEL[q.status]} 상태로 이동`);
+      }
+      renderAll();
+    } else if (act === "jump") {
+      switchTab("quests");
+      currentFilter = "ALL";
+      document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "ALL"));
+      renderAll();
+      setTimeout(() => {
+        const target = document.getElementById(`card-${btn.dataset.target}`);
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          target.style.borderColor = "var(--gold)";
+          setTimeout(() => target.style.borderColor = "", 1400);
+        }
+      }, 60);
+    }
+  });
+
+  // Boot
+  ensureSeed();
+  document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
+  switchTab(currentTab);
+  renderAll();
+})();
+</script>
+</body>
+</html>
