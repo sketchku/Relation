@@ -1042,6 +1042,337 @@ button:active { transform: scale(0.97); }
   border-radius: var(--radius);
 }
 
+.hud-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lang-toggle {
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--cyan);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Team & Chat */
+.team-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.member-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.member-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  color: var(--text);
+}
+
+.member-pill.me {
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.m-lang {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: rgba(56, 189, 248, 0.18);
+  color: var(--cyan);
+}
+
+.m-lang.ko {
+  background: rgba(52, 211, 153, 0.18);
+  color: var(--emerald);
+}
+
+.m-del {
+  color: var(--dim);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 2px;
+  min-height: 22px;
+}
+
+.invite-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 74px;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.invite-row input, .invite-row select, .chat-meta-row select {
+  width: 100%;
+  min-height: 40px;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  padding: 0 9px;
+  font-size: 12px;
+}
+
+.chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.auto-tr-btn {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-2);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.auto-tr-btn.on {
+  border-color: var(--cyan);
+  background: rgba(56, 189, 248, 0.15);
+  color: #BAE6FD;
+}
+
+.chat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding-right: 2px;
+  margin-bottom: 10px;
+}
+
+.chat-msg {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 9px 11px;
+}
+
+.chat-msg.mine {
+  border-color: rgba(244, 185, 66, 0.4);
+  background: rgba(244, 185, 66, 0.08);
+}
+
+.chat-msg-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.chat-sender {
+  font-weight: 700;
+  color: var(--text);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chat-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.chat-tr {
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line-strong);
+  font-size: 12px;
+  line-height: 1.4;
+  color: #BAE6FD;
+}
+
+.chat-tr-note {
+  font-size: 10px;
+  color: var(--dim);
+  margin-top: 2px;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.chat-tr-note a {
+  color: var(--cyan);
+  text-decoration: none;
+}
+
+.chat-meta-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.chat-compose {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.chat-compose input {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 11px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.owner-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+
+.owner-pick {
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.chat-quick-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+.chat-quick-pill {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.chat-quick-pill:hover, .chat-quick-pill:active {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+
+.doc-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.doc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: rgba(167, 139, 250, 0.14);
+  border: 1px solid rgba(167, 139, 250, 0.35);
+  color: #DDD6FE;
+  font-size: 11px;
+  max-width: 100%;
+}
+
+.doc-chip-name {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-chip-x {
+  color: var(--rose);
+  font-weight: 700;
+  padding: 0 2px;
+  min-height: 20px;
+}
+
+.preview-body {
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  padding: 12px;
+  max-height: 62vh;
+  overflow: auto;
+}
+
+.preview-img {
+  width: 100%;
+  border-radius: 8px;
+  display: block;
+}
+
+.preview-text {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: var(--text);
+  margin: 0;
+}
+
+.preview-pdf {
+  width: 100%;
+  height: 48vh;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.preview-doc-card {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+  padding: 18px 10px;
+}
+
 /* Wide desktop layout */
 @media (min-width: 860px) {
   body { padding-bottom: 28px; }
@@ -1053,6 +1384,7 @@ button:active { transform: scale(0.97); }
     overflow-x: visible;
   }
   .rank-grid { grid-template-columns: 1.15fr 1fr; }
+  .team-grid { grid-template-columns: 0.95fr 1.25fr; }
   .badge-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .nav {
     position: sticky;
@@ -1078,11 +1410,14 @@ button:active { transform: scale(0.97); }
           <img src="icon.png" alt="릴레이션">
         </div>
         <div>
-          <div class="brand-title">릴레이션</div>
-          <div class="brand-sub">퀘스트 업무 · 관계 · 캘린더 연동 보드</div>
+          <div class="brand-title" id="brandTitle">릴레이션</div>
+          <div class="brand-sub" id="brandSub">퀘스트 업무 · 관계 · 캘린더 연동 보드</div>
         </div>
       </div>
-      <button class="hud-add" id="btnNew">+ 새 퀘스트</button>
+      <div class="hud-actions">
+        <button type="button" class="lang-toggle" id="btnLang" aria-label="언어 전환">EN</button>
+        <button class="hud-add" id="btnNew">+ 새 퀘스트</button>
+      </div>
     </div>
 
     <div class="hud-stats">
@@ -1092,22 +1427,22 @@ button:active { transform: scale(0.97); }
       </div>
       <div class="xp-wrap">
         <div class="xp-row">
-          <span>활동 점수 <strong id="xpTotal">0 XP</strong></span>
+          <span><span id="lblXp">활동 점수</span> <strong id="xpTotal">0 XP</strong></span>
           <span id="xpNext">다음 레벨까지 200</span>
         </div>
         <div class="xp-track"><div class="xp-fill" id="xpFill" style="width:0%"></div></div>
       </div>
       <div class="streak-chip">
         <b id="streakNum">0일</b>
-        <span>연속 클리어</span>
+        <span id="lblStreak">연속 클리어</span>
       </div>
     </div>
 
     <div class="summary-row">
-      <div class="sum-box"><div class="sum-val" id="cntTodo">0</div><div class="sum-lbl">대기</div></div>
-      <div class="sum-box"><div class="sum-val" style="color:var(--cyan)" id="cntDoing">0</div><div class="sum-lbl">진행 중</div></div>
-      <div class="sum-box"><div class="sum-val" style="color:var(--violet)" id="cntReview">0</div><div class="sum-lbl">검토</div></div>
-      <div class="sum-box"><div class="sum-val" style="color:var(--emerald)" id="cntDone">0</div><div class="sum-lbl">완료</div></div>
+      <div class="sum-box"><div class="sum-val" id="cntTodo">0</div><div class="sum-lbl" id="lblTodo">대기</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--cyan)" id="cntDoing">0</div><div class="sum-lbl" id="lblDoing">진행 중</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--violet)" id="cntReview">0</div><div class="sum-lbl" id="lblReview">검토</div></div>
+      <div class="sum-box"><div class="sum-val" style="color:var(--emerald)" id="cntDone">0</div><div class="sum-lbl" id="lblDone">완료</div></div>
     </div>
   </header>
 
@@ -1135,7 +1470,7 @@ button:active { transform: scale(0.97); }
     <!-- VIEW 2: RELATION BOARD -->
     <section class="view" id="view-board">
       <div class="section-head">
-        <span>상태 보드 (탭하면 상세 편집 · 이동)</span>
+        <span id="lblBoardHint">상태 보드 (탭하면 상세 편집 · 이동)</span>
         <strong id="boardRelCount">연결 0건</strong>
       </div>
       <div class="board-scroll" id="boardGrid"></div>
@@ -1152,13 +1487,13 @@ button:active { transform: scale(0.97); }
             <button id="calNext" aria-label="다음 달">›</button>
           </div>
         </div>
-        <div class="cal-dow">
+        <div class="cal-dow" id="calDow">
           <div style="color:var(--rose)">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:var(--cyan)">토</div>
         </div>
         <div class="cal-grid" id="calGrid"></div>
         <div class="cal-actions">
           <a class="link-btn" id="icsExportBtn" href="#" download="relation-quests.ics">캘린더(.ics) 내보내기</a>
-          <a class="link-btn accent" href="prompt:릴레이션 미니앱에 있는 퀘스트 일정들을 확인해서 내 캘린더에 반영할 항목을 정리해줘">캘린더 동기화 요청</a>
+          <a class="link-btn accent" id="calSyncBtn" href="prompt:릴레이션 미니앱에 있는 퀘스트 일정들을 확인해서 내 캘린더에 반영할 항목을 정리해줘">캘린더 동기화 요청</a>
         </div>
       </div>
 
@@ -1169,20 +1504,72 @@ button:active { transform: scale(0.97); }
       <div class="quest-list" id="calDayList"></div>
     </section>
 
-    <!-- VIEW 4: RANK & STATS -->
+    <!-- VIEW 4: TEAM & AUTO-TRANSLATE CHAT -->
+    <section class="view" id="view-chat">
+      <div class="team-grid">
+        <div class="panel">
+          <div class="panel-title">
+            <span id="lblTeamTitle">담당자 · 초대 관리</span>
+            <span id="memberCount" style="color:var(--cyan)">0명</span>
+          </div>
+          <div class="member-list" id="memberList"></div>
+          <form id="inviteForm">
+            <div class="invite-row">
+              <input id="mName" required placeholder="이름 (예: Alex)">
+              <input id="mRole" placeholder="역할 (예: 개발)">
+              <select id="mLang" aria-label="언어">
+                <option value="ko">KO</option>
+                <option value="en">EN</option>
+              </select>
+            </div>
+            <div class="q-actions">
+              <button type="submit" class="btn-act btn-primary" id="btnInviteAdd">+ 담당자 초대</button>
+              <button type="button" class="btn-act btn-ghost" id="btnCopyInvite">초대 문구 복사</button>
+            </div>
+          </form>
+          <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45" id="lblShareTip">
+            함께 실시간으로 보려면 앱 상단 <b>⋯ → 공유</b>로 상대를 초대하세요.
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="chat-head">
+            <div class="panel-title" style="margin:0"><span id="lblChatTitle">퀘스트 채팅 · 자동번역</span></div>
+            <button type="button" class="auto-tr-btn on" id="btnAutoTr">🌐 <span id="lblAutoTrState">자동번역 ON</span></button>
+          </div>
+          <div class="chat-feed" id="chatFeed"></div>
+          <div class="chat-meta-row">
+            <select id="chatSender" aria-label="보내는 사람"></select>
+            <select id="chatQuest" aria-label="연결 퀘스트"></select>
+          </div>
+          <div class="chat-quick-row" id="chatQuickRow">
+            <button type="button" class="chat-quick-pill" data-qstatus="todo">→ 대기</button>
+            <button type="button" class="chat-quick-pill" data-qstatus="doing">→ 진행 중</button>
+            <button type="button" class="chat-quick-pill" data-qstatus="review">→ 검토</button>
+            <button type="button" class="chat-quick-pill" data-qstatus="done">→ 완료</button>
+          </div>
+          <form id="chatForm" class="chat-compose">
+            <input id="chatInput" placeholder="메시지 입력 (상대 언어로 자동번역)..." autocomplete="off">
+            <button type="submit" class="hud-add" id="btnChatSend" style="min-height:44px;padding:0 16px">전송</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: RANK & STATS -->
     <section class="view" id="view-rank">
       <div class="rank-grid">
         <div class="panel">
-          <div class="panel-title"><span>프로젝트별 활동 점수</span><span id="statRate" style="color:var(--emerald)">0%</span></div>
+          <div class="panel-title"><span id="lblProjXp">프로젝트별 활동 점수</span><span id="statRate" style="color:var(--emerald)">0%</span></div>
           <div id="projBars"></div>
         </div>
         <div class="panel">
-          <div class="panel-title"><span>관계 맵 (선후행 연결)</span><span id="relEdgeBadge" style="color:var(--cyan)">0개 연결</span></div>
+          <div class="panel-title"><span id="lblRelMap">관계 맵 (선후행 연결)</span><span id="relEdgeBadge" style="color:var(--cyan)">0개 연결</span></div>
           <div class="rel-map-box" id="relMap"></div>
         </div>
       </div>
       <div class="panel" style="margin-top:12px">
-        <div class="panel-title"><span>업적 배지</span><span id="achCount" style="color:var(--gold)">0 / 6</span></div>
+        <div class="panel-title"><span id="lblAchTitle">업적 배지</span><span id="achCount" style="color:var(--gold)">0 / 6</span></div>
         <div class="badge-grid" id="achGrid"></div>
       </div>
     </section>
@@ -1202,6 +1589,10 @@ button:active { transform: scale(0.97); }
   <button data-tab="calendar">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
     <span>캘린더</span>
+  </button>
+  <button data-tab="chat">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span id="navChat">팀·채팅</span>
   </button>
   <button data-tab="rank">
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
@@ -1228,8 +1619,9 @@ button:active { transform: scale(0.97); }
           <input id="fProject" placeholder="예: 드론 업무, 커리어, 개인">
         </div>
         <div class="field">
-          <label for="fOwner">담당 / 협업 관계</label>
+          <label for="fOwner" id="lblFOwner">담당 / 협업 관계</label>
           <input id="fOwner" placeholder="예: 나 · 개발팀">
+          <div class="owner-picks" id="ownerPicks"></div>
         </div>
       </div>
       <div class="grid-2">
@@ -1269,11 +1661,31 @@ button:active { transform: scale(0.97); }
         <label for="fNote">메모</label>
         <textarea id="fNote" style="min-height:54px" placeholder="링크나 참고 사항"></textarea>
       </div>
+      <div class="field">
+        <label for="fFiles" id="lblFFiles">업무문서 첨부 (PDF · Word · Excel · PPT · HWP · 이미지)</label>
+        <input id="fFiles" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.hwp,.hwpx,.csv,.txt,.md,.json,.png,.jpg,.jpeg,.webp">
+        <div class="doc-row" id="modalDocs"></div>
+      </div>
       <div class="q-actions">
         <button type="button" class="btn-act btn-danger" id="btnDelete" style="display:none">삭제</button>
         <button type="submit" class="btn-act btn-primary">저장하기</button>
       </div>
     </form>
+  </div>
+</div>
+
+<!-- First-page Document Preview Modal -->
+<div class="backdrop" id="previewBackdrop">
+  <div class="sheet" role="dialog" aria-modal="true">
+    <div class="sheet-head">
+      <div class="sheet-title" id="previewTitle" style="font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">문서 미리보기</div>
+      <button id="btnClosePreview" aria-label="닫기" style="width:40px;min-height:40px;font-size:20px;color:var(--muted)">×</button>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+    <div class="q-actions" style="margin-top:10px">
+      <a class="btn-act btn-primary" id="previewDownload" href="#" download style="text-decoration:none;display:inline-flex;align-items:center;justify-content:center">원본 저장</a>
+      <button type="button" class="btn-act btn-ghost" id="btnClosePreview2">닫기</button>
+    </div>
   </div>
 </div>
 
@@ -1287,13 +1699,252 @@ button:active { transform: scale(0.97); }
   const META_LAST = "rel:lastDone";
   const SEEDED_KEY = "rel:seeded:v1";
 
+  const MEM_PREFIX = "rel:member:";
+  const MEM_ORDER = "rel:members:order";
+  const MEM_SEEDED = "rel:members:seeded:v1";
+  const MSG_PREFIX = "rel:msg:";
+  const MSG_ORDER = "rel:msgs:order";
+  const MSG_SEEDED = "rel:msgs:seeded:v1";
+
   const XP_MAP = { MAIN: 120, SIDE: 60, DAILY: 25 };
-  const STATUS_LABEL = { todo: "대기", doing: "진행 중", review: "검토", done: "완료" };
   const STATUS_ORDER = ["todo", "doing", "review", "done"];
   const NEXT_STATUS = { todo: "doing", doing: "review", review: "done", done: "todo" };
-  const RANKS = [
-    [0, "루키"], [200, "스카우트"], [450, "엔지니어"], [800, "아키텍트"], [1300, "커맨더"], [2000, "마스터"]
+
+  let currentLang = sessionStorage.getItem("rel:lang") || "ko";
+  let autoTranslateOn = sessionStorage.getItem("rel:chat:auto") !== "0";
+  let activeMemberId = sessionStorage.getItem("rel:me") || "m1";
+
+  const I18N = {
+    ko: {
+      brandTitle: "릴레이션",
+      brandSub: "퀘스트 업무 · 관계 · 캘린더 연동 보드",
+      btnNew: "+ 새 퀘스트",
+      lblXp: "활동 점수",
+      xpNext: n => `다음 레벨까지 ${n}`,
+      streakUnit: n => `${n}일`,
+      lblStreak: "연속 클리어",
+      status: { todo: "대기", doing: "진행 중", review: "검토", done: "완료" },
+      ranks: ["루키", "스카우트", "엔지니어", "아키텍트", "커맨더", "마스터"],
+      searchPh: "퀘스트, 프로젝트, 담당 태그 검색...",
+      filters: { ALL: "전체", OPEN: "미완료", MAIN: "메인", SIDE: "서브", DAILY: "일일", DONE: "완료" },
+      lblBoardHint: "상태 보드 (탭하면 상세 편집 · 이동)",
+      relCount: n => `연결 ${n}건`,
+      today: "오늘",
+      dow: ["일", "월", "화", "수", "목", "금", "토"],
+      monthFmt: (y, m) => `${y}년 ${m}월`,
+      icsBtn: "캘린더(.ics) 내보내기",
+      syncBtn: "캘린더 동기화 요청",
+      addOnDay: "+ 이 날짜에 추가",
+      emptyDay: "이 날짜에 잡힌 퀘스트가 없어요.",
+      emptyList: "조건에 맞는 퀘스트가 없어요.<br>상단 <b>+ 새 퀘스트</b>로 바로 추가해 보세요!",
+      emptyCol: "비어 있음",
+      dateUnset: "날짜 미정",
+      linkedTag: "↳ 연결",
+      prereq: t => `↳ 선행: ${t}`,
+      checkpoints: "체크포인트",
+      edit: "편집",
+      stepTodo: "수락 · 시작",
+      stepDoing: "검토로 이동",
+      stepReview: xp => `클리어 (+${xp} XP)`,
+      stepDone: "다시 열기",
+      overdue: d => `D+${d} 지연`,
+      navQuests: "퀘스트",
+      navBoard: "보드",
+      navCalendar: "캘린더",
+      navChat: "팀·채팅",
+      navRank: "랭킹",
+      lblTeamTitle: "담당자 · 초대 관리",
+      memberCount: n => `${n}명`,
+      mNamePh: "이름 (예: Alex)",
+      mRolePh: "역할 (예: 개발)",
+      btnInviteAdd: "+ 담당자 초대",
+      btnCopyInvite: "초대 문구 복사",
+      shareTip: "함께 실시간으로 보려면 앱 상단 <b>⋯ → 공유</b>로 상대를 초대하세요.",
+      lblChatTitle: "퀘스트 채팅 · 자동번역",
+      autoTrOn: "자동번역 ON",
+      autoTrOff: "자동번역 OFF",
+      chatPh: "메시지 입력 (상대 언어로 자동번역)...",
+      btnChatSend: "전송",
+      noQuestLink: "연결 퀘스트 없음",
+      autoTrBadge: "자동번역(기본 사전)",
+      askAiTr: "AI 정밀번역",
+      emptyChat: "첫 메시지를 보내 대화를 시작해 보세요!",
+      lblProjXp: "프로젝트별 활동 점수",
+      lblRelMap: "관계 맵 (선후행 연결)",
+      relEdge: n => `${n}개 연결`,
+      lblAchTitle: "업적 배지",
+      rate: n => `완료율 ${n}%`,
+      noData: "데이터 없음",
+      relMapEmpty: "퀘스트 편집에서 선행 퀘스트를 연결하면 여기에 관계도가 그려져요.",
+      achs: [
+        ["첫 클리어", "퀘스트 1개 완료"],
+        ["관계의 설계자", "선행 연결 2건 이상"],
+        ["보스 사냥꾼", "MAIN 퀘스트 완료"],
+        ["연속 3일", "3일 연속 클리어"],
+        ["XP 300 돌파", "활동 점수 300+"],
+        ["완벽주의", "전체 완료율 80%+"]
+      ],
+      modalNew: "새 퀘스트 등록",
+      modalEdit: "퀘스트 편집",
+      saveBtn: "저장하기",
+      delBtn: "삭제",
+      lblFOwner: "담당 / 협업 관계",
+      toastSaved: "새 퀘스트 등록 완료",
+      toastUpdated: "퀘스트 수정 완료",
+      toastDeleted: "퀘스트를 삭제했어요",
+      toastMemberAdded: n => `${n}님을 팀에 추가했어요`,
+      toastInviteCopied: "초대 문구를 복사했어요! ⋯ → 공유 링크와 함께 보내세요.",
+      toastInviteFallback: "앱 상단 ⋯ → 공유에서 초대 링크를 보내 주세요!",
+      inviteText: n => `[릴레이션] "${n}" 워크스페이스에 초대합니다! 앱에서 공유 링크를 열어 담당 퀘스트와 자동번역 채팅으로 함께 진행해요.`
+    },
+    en: {
+      brandTitle: "Relation",
+      brandSub: "Quest Tasks · Links · Calendar Sync",
+      btnNew: "+ New Quest",
+      lblXp: "Activity XP",
+      xpNext: n => `${n} XP to next LV`,
+      streakUnit: n => `${n}d`,
+      lblStreak: "Streak",
+      status: { todo: "To Do", doing: "In Progress", review: "Review", done: "Done" },
+      ranks: ["Rookie", "Scout", "Engineer", "Architect", "Commander", "Master"],
+      searchPh: "Search quests, projects, assignees...",
+      filters: { ALL: "All", OPEN: "Open", MAIN: "Main", SIDE: "Side", DAILY: "Daily", DONE: "Done" },
+      lblBoardHint: "Status Board (tap card to edit · move)",
+      relCount: n => `${n} Links`,
+      today: "Today",
+      dow: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"],
+      monthFmt: (y, m) => `${y}-${String(m).padStart(2, "0")}`,
+      icsBtn: "Export Calendar (.ics)",
+      syncBtn: "Request Calendar Sync",
+      addOnDay: "+ Add on this date",
+      emptyDay: "No quests scheduled for this date.",
+      emptyList: "No matching quests.<br>Tap <b>+ New Quest</b> above to add one!",
+      emptyCol: "Empty",
+      dateUnset: "No due date",
+      linkedTag: "↳ Linked",
+      prereq: t => `↳ Prereq: ${t}`,
+      checkpoints: "Checkpoints",
+      edit: "Edit",
+      stepTodo: "Accept · Start",
+      stepDoing: "Move to Review",
+      stepReview: xp => `Clear (+${xp} XP)`,
+      stepDone: "Reopen",
+      overdue: d => `Overdue ${d}d`,
+      navQuests: "Quests",
+      navBoard: "Board",
+      navCalendar: "Calendar",
+      navChat: "Team·Chat",
+      navRank: "Rank",
+      lblTeamTitle: "Assignees & Invites",
+      memberCount: n => `${n} members`,
+      mNamePh: "Name (e.g. Alex)",
+      mRolePh: "Role (e.g. Dev)",
+      btnInviteAdd: "+ Invite Member",
+      btnCopyInvite: "Copy Invite",
+      shareTip: "To collaborate live, open <b>⋯ → Share</b> at the top menu to invite teammates.",
+      lblChatTitle: "Quest Chat · Auto-Translate",
+      autoTrOn: "Auto-TR ON",
+      autoTrOff: "Auto-TR OFF",
+      chatPh: "Type a message (auto-translates)...",
+      btnChatSend: "Send",
+      noQuestLink: "No linked quest",
+      autoTrBadge: "Auto-translated (offline)",
+      askAiTr: "AI Translate",
+      emptyChat: "Send the first message to start collaborating!",
+      lblProjXp: "XP by Project",
+      lblRelMap: "Relation Map (Dependencies)",
+      relEdge: n => `${n} links`,
+      lblAchTitle: "Achievements",
+      rate: n => `${n}% Done`,
+      noData: "No data",
+      relMapEmpty: "Link a prerequisite quest in the editor to visualize dependencies here.",
+      achs: [
+        ["First Clear", "Complete 1 quest"],
+        ["Architect", "2+ linked quests"],
+        ["Boss Slayer", "Complete a MAIN quest"],
+        ["3-Day Streak", "Clear 3 days in a row"],
+        ["300 XP Club", "Reach 300+ XP"],
+        ["Perfectionist", "80%+ completion rate"]
+      ],
+      modalNew: "New Quest",
+      modalEdit: "Edit Quest",
+      saveBtn: "Save",
+      delBtn: "Delete",
+      lblFOwner: "Assignee / Collaborator",
+      toastSaved: "Quest created",
+      toastUpdated: "Quest updated",
+      toastDeleted: "Quest deleted",
+      toastMemberAdded: n => `Added ${n} to the team`,
+      toastInviteCopied: "Invite copied! Send it with your ⋯ → Share link.",
+      toastInviteFallback: "Use ⋯ → Share at the top to send the invite link!",
+      inviteText: n => `[Relation] You're invited to "${n}"! Open the shared link to collaborate on quests and chat with auto-translation.`
+    }
+  };
+
+  function tr(key) { return I18N[currentLang][key]; }
+  function statusLabel(st) { return I18N[currentLang].status[st] || st; }
+  function getRanks() {
+    const names = I18N[currentLang].ranks;
+    return [[0, names[0]], [200, names[1]], [450, names[2]], [800, names[3]], [1300, names[4]], [2000, names[5]]];
+  }
+  const RANKS = [[0, "루키"], [200, "스카우트"], [450, "엔지니어"], [800, "아키텍트"], [1300, "커맨더"], [2000, "마스터"]];
+
+  // Offline KO <-> EN bidirectional collaboration dictionary translator
+  const PHRASE_KO_EN = [
+    ["안녕하세요", "Hello"], ["안녕", "Hi"], ["감사합니다", "Thank you"], ["고마워요", "Thanks"],
+    ["확인 부탁드립니다", "Please check"], ["확인 부탁해요", "Please check"], ["확인했습니다", "Confirmed"],
+    ["확인했어요", "Checked"], ["리뷰 부탁드립니다", "Please review"], ["리뷰 부탁해요", "Please review"],
+    ["피드백 공유 부탁드려요", "Please share feedback"], ["공유드립니다", "Sharing this"],
+    ["완료했습니다", "Done"], ["완료했어요", "Completed"], ["진행 중입니다", "In progress"],
+    ["진행 중이에요", "In progress"], ["검토 중입니다", "Under review"], ["검토 부탁드려요", "Please review"],
+    ["수정 완료했습니다", "Updates are done"], ["수정했어요", "Updated"],
+    ["내일 오후 3시에", "tomorrow at 3 PM"], ["내일 오전", "tomorrow morning"], ["내일", "tomorrow"],
+    ["오늘까지", "by today"], ["오늘", "today"], ["이번 주", "this week"], ["다음 주", "next week"],
+    ["마감일", "due date"], ["일정", "schedule"], ["미팅 진행할까요?", "shall we have a meeting?"],
+    ["미팅", "meeting"], ["디자인 시안", "design draft"], ["기획안 초안", "project proposal draft"],
+    ["기획안", "proposal"], ["디자인", "design"], ["개발", "development"], ["퀘스트", "quest"],
+    ["초안", "draft"], ["검수", "review"], ["승인", "approval"], ["업로드", "upload"],
+    ["부탁해요", "please"], ["좋아요", "looks good"], ["네", "yes"], ["아니요", "no"]
   ];
+  const PHRASE_EN_KO = [
+    ["please check the draft and share feedback", "초안 확인하고 피드백 공유 부탁드려요"],
+    ["please review", "리뷰 부탁드립니다"], ["please check", "확인 부탁드립니다"],
+    ["share feedback", "피드백 공유"], ["looks good", "좋아 보여요"],
+    ["sounds good", "좋아요"], ["thank you", "감사합니다"], ["thanks", "고마워요"],
+    ["hello", "안녕하세요"], ["in progress", "진행 중이에요"], ["under review", "검토 중이에요"],
+    ["completed", "완료했어요"], ["by tomorrow", "내일까지"], ["tomorrow", "내일"],
+    ["today", "오늘"], ["this week", "이번 주"], ["next week", "다음 주"],
+    ["meeting", "미팅"], ["design draft", "디자인 시안"], ["proposal", "기획안"],
+    ["deadline", "마감일"], ["due date", "마감일"], ["schedule", "일정"],
+    ["updated", "수정했어요"], ["uploaded", "업로드했어요"], ["confirmed", "확인했어요"],
+    ["approved", "승인했어요"], ["draft", "초안"], ["feedback", "피드백"],
+    ["review", "검토"], ["quest", "퀘스트"], ["done", "완료"]
+  ];
+
+  function detectLang(text) {
+    return /[가-힣]/.test(String(text || "")) ? "ko" : "en";
+  }
+
+  function autoTranslate(text, fromLang, toLang) {
+    if (!text || fromLang === toLang) return "";
+    let out = String(text);
+    const dict = fromLang === "ko" ? PHRASE_KO_EN : PHRASE_EN_KO;
+    let hits = 0;
+    dict.forEach(([src, dst]) => {
+      const re = fromLang === "ko" ? new RegExp(src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")
+        : new RegExp(src.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      if (re.test(out)) {
+        hits++;
+        out = out.replace(re, dst);
+      }
+    });
+    if (hits === 0) {
+      return toLang === "en"
+        ? `[KO→EN] ${text}`
+        : `[EN→KO] ${text}`;
+    }
+    return out;
+  }
 
   // Generic initial sample quests (safe for public store)
   const SEED = [
@@ -1412,16 +2063,146 @@ button:active { transform: scale(0.97); }
   }
 
   function ensureSeed() {
-    if (localStorage.getItem(SEEDED_KEY)) return;
-    const ids = [];
-    SEED.forEach(q => {
-      if (!localStorage.getItem(PREFIX + q.id)) {
-        saveQuest(q);
+    if (!localStorage.getItem(SEEDED_KEY)) {
+      const ids = [];
+      SEED.forEach(q => {
+        if (!localStorage.getItem(PREFIX + q.id)) saveQuest(q);
+        ids.push(q.id);
+      });
+      if (!getOrder().length) saveOrder(ids);
+      localStorage.setItem(SEEDED_KEY, "1");
+    }
+    if (!localStorage.getItem(MEM_SEEDED)) {
+      const seedMembers = [
+        { id: "m1", name: "나 (Me)", role: "PM", lang: "ko" },
+        { id: "m2", name: "기획팀", role: "Planning", lang: "ko" },
+        { id: "m3", name: "Alex", role: "Design", lang: "en" }
+      ];
+      const mids = [];
+      seedMembers.forEach(m => {
+        if (!localStorage.getItem(MEM_PREFIX + m.id)) {
+          localStorage.setItem(MEM_PREFIX + m.id, JSON.stringify(m));
+        }
+        mids.push(m.id);
+      });
+      if (!localStorage.getItem(MEM_ORDER)) localStorage.setItem(MEM_ORDER, JSON.stringify(mids));
+      localStorage.setItem(MEM_SEEDED, "1");
+    }
+    if (!localStorage.getItem(MSG_SEEDED)) {
+      const seedMsgs = [
+        { id: "msg1", senderId: "m2", senderName: "기획팀", lang: "ko", text: "신규 프로젝트 기획안 초안 확인 부탁드려요!", questId: "q1", ts: "09:10" },
+        { id: "msg2", senderId: "m3", senderName: "Alex", lang: "en", text: "Looks good! Please check the design draft and share feedback by tomorrow.", questId: "q2", ts: "09:18" }
+      ];
+      const msgIds = [];
+      seedMsgs.forEach(msg => {
+        if (!localStorage.getItem(MSG_PREFIX + msg.id)) {
+          localStorage.setItem(MSG_PREFIX + msg.id, JSON.stringify(msg));
+        }
+        msgIds.push(msg.id);
+      });
+      if (!localStorage.getItem(MSG_ORDER)) localStorage.setItem(MSG_ORDER, JSON.stringify(msgIds));
+      localStorage.setItem(MSG_SEEDED, "1");
+    }
+  }
+
+  function getMembers() {
+    let order = [];
+    try { order = JSON.parse(localStorage.getItem(MEM_ORDER) || "[]"); } catch {}
+    return order.map(id => {
+      try { return JSON.parse(localStorage.getItem(MEM_PREFIX + id) || "null"); } catch { return null; }
+    }).filter(Boolean);
+  }
+  function saveMember(m) {
+    localStorage.setItem(MEM_PREFIX + m.id, JSON.stringify(m));
+    let order = [];
+    try { order = JSON.parse(localStorage.getItem(MEM_ORDER) || "[]"); } catch {}
+    if (!order.includes(m.id)) { order.push(m.id); localStorage.setItem(MEM_ORDER, JSON.stringify(order)); }
+  }
+  function deleteMember(id) {
+    localStorage.removeItem(MEM_PREFIX + id);
+    let order = [];
+    try { order = JSON.parse(localStorage.getItem(MEM_ORDER) || "[]"); } catch {}
+    localStorage.setItem(MEM_ORDER, JSON.stringify(order.filter(x => x !== id)));
+  }
+
+  function getMessages() {
+    let order = [];
+    try { order = JSON.parse(localStorage.getItem(MSG_ORDER) || "[]"); } catch {}
+    return order.map(id => {
+      try { return JSON.parse(localStorage.getItem(MSG_PREFIX + id) || "null"); } catch { return null; }
+    }).filter(Boolean);
+  }
+  function saveMessage(msg) {
+    localStorage.setItem(MSG_PREFIX + msg.id, JSON.stringify(msg));
+    let order = [];
+    try { order = JSON.parse(localStorage.getItem(MSG_ORDER) || "[]"); } catch {}
+    if (!order.includes(msg.id)) { order.push(msg.id); localStorage.setItem(MSG_ORDER, JSON.stringify(order)); }
+  }
+
+  const FILE_PREFIX = "rel:file:";
+  function saveDocFile(doc) {
+    localStorage.setItem(FILE_PREFIX + doc.id, JSON.stringify(doc));
+  }
+  function loadDocFile(id) {
+    try { return JSON.parse(localStorage.getItem(FILE_PREFIX + id) || "null"); } catch { return null; }
+  }
+  function removeDocFile(id) {
+    localStorage.removeItem(FILE_PREFIX + id);
+  }
+  function fmtBytes(n) {
+    if (!n) return "0 B";
+    if (n < 1024) return n + " B";
+    if (n < 1048576) return (n / 1024).toFixed(1) + " KB";
+    return (n / 1048576).toFixed(2) + " MB";
+  }
+  function docTypeIcon(name) {
+    const ext = (String(name).split(".").pop() || "").toLowerCase();
+    if (ext === "pdf") return "PDF";
+    if (["doc", "docx", "hwp", "hwpx"].includes(ext)) return "DOC";
+    if (["xls", "xlsx", "csv"].includes(ext)) return "XLS";
+    if (["ppt", "pptx"].includes(ext)) return "PPT";
+    if (["png", "jpg", "jpeg", "webp"].includes(ext)) return "IMG";
+    return "FILE";
+  }
+  function readFileAsDoc(file) {
+    return new Promise((resolve) => {
+      const ext = (file.name.split(".").pop() || "").toLowerCase();
+      const id = `doc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      const base = { id, name: file.name, size: file.size, type: file.type || ext, ext, previewKind: "card", preview: "", dataUrl: "" };
+      if (["txt", "csv", "md", "json"].includes(ext) && file.size <= 350000) {
+        const fr = new FileReader();
+        fr.onload = () => {
+          base.previewKind = "text";
+          base.preview = String(fr.result || "").slice(0, 1800);
+          base.dataUrl = "data:text/plain;charset=utf-8," + encodeURIComponent(String(fr.result || "").slice(0, 60000));
+          resolve(base);
+        };
+        fr.onerror = () => resolve(base);
+        fr.readAsText(file, "utf-8");
+      } else if (["png", "jpg", "jpeg", "webp"].includes(ext) && file.size <= 500000) {
+        const fr = new FileReader();
+        fr.onload = () => {
+          base.previewKind = "image";
+          base.dataUrl = String(fr.result || "");
+          resolve(base);
+        };
+        fr.onerror = () => resolve(base);
+        fr.readAsDataURL(file);
+      } else if (ext === "pdf" && file.size <= 650000) {
+        const fr = new FileReader();
+        fr.onload = () => {
+          base.previewKind = "pdf";
+          base.dataUrl = String(fr.result || "");
+          resolve(base);
+        };
+        fr.onerror = () => resolve(base);
+        fr.readAsDataURL(file);
+      } else {
+        base.previewKind = "card";
+        base.preview = `${file.name} · ${fmtBytes(file.size)}`;
+        resolve(base);
       }
-      ids.push(q.id);
     });
-    if (!getOrder().length) saveOrder(ids);
-    localStorage.setItem(SEEDED_KEY, "1");
   }
 
   function getAllQuests() {
@@ -1471,8 +2252,9 @@ button:active { transform: scale(0.97); }
     const step = 200;
     const lv = Math.floor(xp / step) + 1;
     const inLv = xp % step;
-    let rank = RANKS[0][1];
-    for (const [min, name] of RANKS) {
+    const rk = getRanks();
+    let rank = rk[0][1];
+    for (const [min, name] of rk) {
       if (xp >= min) rank = name;
     }
     return { lv, inLv, need: step - inLv, pct: Math.min(100, (inLv / step) * 100), rank };
@@ -1538,9 +2320,61 @@ button:active { transform: scale(0.97); }
     if (!due) return "";
     if (isDone) return due;
     const diff = Math.round((new Date(due + "T00:00:00") - new Date(todayStr() + "T00:00:00")) / 86400000);
-    if (diff < 0) return `D+${Math.abs(diff)} 지연`;
+    if (diff < 0) return tr("overdue")(Math.abs(diff));
     if (diff === 0) return "D-DAY";
     return `D-${diff}`;
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = currentLang;
+    document.getElementById("btnLang").textContent = currentLang === "ko" ? "EN" : "KO";
+    document.getElementById("brandTitle").textContent = tr("brandTitle");
+    document.getElementById("brandSub").textContent = tr("brandSub");
+    document.getElementById("btnNew").textContent = tr("btnNew");
+    document.getElementById("lblXp").textContent = tr("lblXp");
+    document.getElementById("lblStreak").textContent = tr("lblStreak");
+    document.getElementById("lblTodo").textContent = statusLabel("todo");
+    document.getElementById("lblDoing").textContent = statusLabel("doing");
+    document.getElementById("lblReview").textContent = statusLabel("review");
+    document.getElementById("lblDone").textContent = statusLabel("done");
+    document.getElementById("searchInput").placeholder = tr("searchPh");
+    document.querySelectorAll("#filterChips .chip").forEach(c => {
+      c.textContent = I18N[currentLang].filters[c.dataset.filter] || c.dataset.filter;
+    });
+    document.getElementById("lblBoardHint").textContent = tr("lblBoardHint");
+    document.getElementById("calToday").textContent = tr("today");
+    const dow = tr("dow");
+    document.getElementById("calDow").innerHTML = dow.map((d, i) =>
+      `<div style="${i === 0 ? "color:var(--rose)" : i === 6 ? "color:var(--cyan)" : ""}">${d}</div>`
+    ).join("");
+    document.getElementById("icsExportBtn").textContent = tr("icsBtn");
+    document.getElementById("calSyncBtn").textContent = tr("syncBtn");
+    document.getElementById("btnAddOnDay").textContent = tr("addOnDay");
+    document.querySelector('[data-tab="quests"] span').textContent = tr("navQuests");
+    document.querySelector('[data-tab="board"] span').textContent = tr("navBoard");
+    document.querySelector('[data-tab="calendar"] span').textContent = tr("navCalendar");
+    document.getElementById("navChat").textContent = tr("navChat");
+    document.querySelector('[data-tab="rank"] span').textContent = tr("navRank");
+    document.getElementById("lblTeamTitle").textContent = tr("lblTeamTitle");
+    document.getElementById("mName").placeholder = tr("mNamePh");
+    document.getElementById("mRole").placeholder = tr("mRolePh");
+    document.getElementById("btnInviteAdd").textContent = tr("btnInviteAdd");
+    document.getElementById("btnCopyInvite").textContent = tr("btnCopyInvite");
+    document.getElementById("lblShareTip").innerHTML = tr("shareTip");
+    document.getElementById("lblChatTitle").textContent = tr("lblChatTitle");
+    document.getElementById("lblAutoTrState").textContent = autoTranslateOn ? tr("autoTrOn") : tr("autoTrOff");
+    document.getElementById("btnAutoTr").classList.toggle("on", autoTranslateOn);
+    document.getElementById("chatInput").placeholder = tr("chatPh");
+    document.getElementById("btnChatSend").textContent = tr("btnChatSend");
+    document.querySelectorAll("#chatQuickRow .chat-quick-pill").forEach(b => {
+      b.textContent = `→ ${statusLabel(b.dataset.qstatus)}`;
+    });
+    document.getElementById("lblProjXp").textContent = tr("lblProjXp");
+    document.getElementById("lblRelMap").textContent = tr("lblRelMap");
+    document.getElementById("lblAchTitle").textContent = tr("lblAchTitle");
+    document.getElementById("lblFOwner").textContent = tr("lblFOwner");
+    document.getElementById("btnDelete").textContent = tr("delBtn");
+    document.querySelector("#questForm button[type='submit']").textContent = tr("saveBtn");
   }
 
   function isOverdue(q) {
@@ -1553,9 +2387,9 @@ button:active { transform: scale(0.97); }
     document.getElementById("lvNum").textContent = `LV.${info.lv}`;
     document.getElementById("rankTitle").textContent = info.rank;
     document.getElementById("xpTotal").textContent = `${xp} XP`;
-    document.getElementById("xpNext").textContent = `다음 레벨까지 ${info.need}`;
+    document.getElementById("xpNext").textContent = tr("xpNext")(info.need);
     document.getElementById("xpFill").style.width = `${info.pct}%`;
-    document.getElementById("streakNum").textContent = `${localStorage.getItem(META_STREAK) || 0}일`;
+    document.getElementById("streakNum").textContent = tr("streakUnit")(localStorage.getItem(META_STREAK) || 0);
 
     document.getElementById("cntTodo").textContent = quests.filter(q => q.status === "todo").length;
     document.getElementById("cntDoing").textContent = quests.filter(q => q.status === "doing").length;
@@ -1573,9 +2407,9 @@ button:active { transform: scale(0.97); }
     const overdue = isOverdue(q);
     const dd = ddayLabel(q.due, isDone);
 
-    const stepLabel = q.status === "todo" ? "수락 · 시작" :
-      q.status === "doing" ? "검토로 이동" :
-      q.status === "review" ? `클리어 (+${XP_MAP[q.rarity]} XP)` : "다시 열기";
+    const stepLabel = q.status === "todo" ? tr("stepTodo") :
+      q.status === "doing" ? tr("stepDoing") :
+      q.status === "review" ? tr("stepReview")(XP_MAP[q.rarity]) : tr("stepDone");
 
     return `
       <article class="q-card ${isDone ? "done" : ""}" id="card-${esc(q.id)}">
@@ -1583,7 +2417,7 @@ button:active { transform: scale(0.97); }
           <div style="min-width:0">
             <div class="q-badges">
               <span class="badge ${rarityCls}">${q.rarity}</span>
-              <span class="badge b-status">${STATUS_LABEL[q.status]}</span>
+              <span class="badge b-status">${statusLabel(q.status)}</span>
               ${q.project ? `<span class="badge b-proj">${esc(q.project)}</span>` : ""}
               ${overdue ? `<span class="badge b-overdue">${esc(dd)}</span>` : ""}
             </div>
@@ -1600,7 +2434,7 @@ button:active { transform: scale(0.97); }
         ${subs.length ? `
           <div class="sub-wrap">
             <div class="sub-bar-row">
-              <span>체크포인트</span>
+              <span>${tr("checkpoints")}</span>
               <div class="sub-track"><div class="sub-fill" style="width:${subPct}%"></div></div>
               <span>${doneSubs}/${subs.length}</span>
             </div>
@@ -1615,15 +2449,25 @@ button:active { transform: scale(0.97); }
           </div>
         ` : ""}
 
+        ${(q.docs && q.docs.length) ? `
+          <div class="doc-row">
+            ${q.docs.map(docId => {
+              const doc = loadDocFile(docId);
+              if (!doc) return "";
+              return `<button type="button" class="doc-chip" data-act="preview-doc" data-doc="${esc(doc.id)}"><span class="m-lang">${docTypeIcon(doc.name)}</span><span class="doc-chip-name">${esc(doc.name)}</span></button>`;
+            }).join("")}
+          </div>
+        ` : ""}
+
         ${linked ? `
           <div class="rel-row">
-            <button type="button" class="rel-chip" data-act="jump" data-target="${esc(linked.id)}">↳ 선행: ${esc(linked.title)}</button>
+            <button type="button" class="rel-chip" data-act="jump" data-target="${esc(linked.id)}">${esc(tr("prereq")(linked.title))}</button>
           </div>
         ` : ""}
 
         <div class="q-actions">
           <button type="button" class="btn-act ${q.status === "review" ? "btn-primary" : "btn-step"}" data-act="step" data-id="${esc(q.id)}">${stepLabel}</button>
-          <button type="button" class="btn-act btn-ghost" data-act="edit" data-id="${esc(q.id)}">편집</button>
+          <button type="button" class="btn-act btn-ghost" data-act="edit" data-id="${esc(q.id)}">${tr("edit")}</button>
         </div>
       </article>
     `;
@@ -1649,7 +2493,7 @@ button:active { transform: scale(0.97); }
 
     const el = document.getElementById("questList");
     if (!list.length) {
-      el.innerHTML = `<div class="empty">조건에 맞는 퀘스트가 없어요.<br>상단 <b>+ 새 퀘스트</b>로 바로 추가해 보세요!</div>`;
+      el.innerHTML = `<div class="empty">${tr("emptyList")}</div>`;
       return;
     }
     el.innerHTML = list.map(q => questCardHTML(q, byId)).join("");
@@ -1657,7 +2501,7 @@ button:active { transform: scale(0.97); }
 
   function renderBoard(quests, byId) {
     const relCount = quests.filter(q => q.linkTo && byId[q.linkTo]).length;
-    document.getElementById("boardRelCount").textContent = `연결 ${relCount}건`;
+    document.getElementById("boardRelCount").textContent = tr("relCount")(relCount);
 
     const grid = document.getElementById("boardGrid");
     grid.innerHTML = STATUS_ORDER.map(st => {
@@ -1665,7 +2509,7 @@ button:active { transform: scale(0.97); }
       return `
         <div class="col">
           <div class="col-head">
-            <span>${STATUS_LABEL[st]}</span>
+            <span>${statusLabel(st)}</span>
             <span class="col-cnt">${items.length}</span>
           </div>
           ${items.length ? items.map(q => {
@@ -1675,16 +2519,16 @@ button:active { transform: scale(0.97); }
               <button type="button" class="b-card" data-act="edit" data-id="${esc(q.id)}">
                 <div class="q-badges" style="margin:0">
                   <span class="badge ${cls}">${q.rarity}</span>
-                  ${hasLink ? `<span class="badge b-proj">↳ 연결</span>` : ""}
+                  ${hasLink ? `<span class="badge b-proj">${tr("linkedTag")}</span>` : ""}
                 </div>
                 <div class="b-card-title">${esc(q.title)}</div>
                 <div class="b-card-foot">
-                  <span>${esc(q.due || "날짜 미정")}</span>
+                  <span>${esc(q.due || tr("dateUnset"))}</span>
                   <span style="color:var(--gold);font-family:var(--font-mono)">+${XP_MAP[q.rarity]}</span>
                 </div>
               </button>
             `;
-          }).join("") : `<div style="font-size:12px;color:var(--dim);padding:12px 4px;text-align:center">비어 있음</div>`}
+          }).join("") : `<div style="font-size:12px;color:var(--dim);padding:12px 4px;text-align:center">${tr("emptyCol")}</div>`}
         </div>
       `;
     }).join("");
@@ -1712,7 +2556,7 @@ button:active { transform: scale(0.97); }
 
   let lastIcsUrl = null;
   function renderCalendar(quests, byId) {
-    document.getElementById("calMonth").textContent = `${calYear}년 ${calMonth + 1}월`;
+    document.getElementById("calMonth").textContent = tr("monthFmt")(calYear, calMonth + 1);
     const first = new Date(calYear, calMonth, 1);
     const startDow = first.getDay();
     const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
@@ -1768,25 +2612,87 @@ button:active { transform: scale(0.97); }
     document.getElementById("calGrid").innerHTML = cells.join("");
 
     const dayItems = byDate[selectedDate] || [];
-    document.getElementById("calDayTitle").textContent = `${selectedDate} · ${dayItems.length}건`;
+    document.getElementById("calDayTitle").textContent = `${selectedDate} · ${dayItems.length}`;
     const listEl = document.getElementById("calDayList");
     listEl.innerHTML = dayItems.length
       ? dayItems.map(q => questCardHTML(q, byId)).join("")
-      : `<div class="empty">이 날짜에 잡힌 퀘스트가 없어요.</div>`;
+      : `<div class="empty">${tr("emptyDay")}</div>`;
 
     if (lastIcsUrl) URL.revokeObjectURL(lastIcsUrl);
     lastIcsUrl = URL.createObjectURL(buildICS(quests));
     document.getElementById("icsExportBtn").href = lastIcsUrl;
   }
 
+  function renderChatAndTeam(quests, byId) {
+    const members = getMembers();
+    if (members.length && !members.some(m => m.id === activeMemberId)) activeMemberId = members[0].id;
+    document.getElementById("memberCount").textContent = tr("memberCount")(members.length);
+    document.getElementById("memberList").innerHTML = members.map(m => `
+      <span class="member-pill ${m.id === activeMemberId ? "me" : ""}">
+        <span>${esc(m.name)}${m.role ? ` <small style="color:var(--muted)">· ${esc(m.role)}</small>` : ""}</span>
+        <span class="m-lang ${m.lang === "ko" ? "ko" : ""}">${m.lang.toUpperCase()}</span>
+        ${m.id !== "m1" ? `<button type="button" class="m-del" data-act="del-member" data-id="${esc(m.id)}" aria-label="Remove">×</button>` : ""}
+      </span>
+    `).join("");
+
+    const senderSel = document.getElementById("chatSender");
+    senderSel.innerHTML = members.map(m =>
+      `<option value="${esc(m.id)}" ${m.id === activeMemberId ? "selected" : ""}>${esc(m.name)} (${m.lang.toUpperCase()})</option>`
+    ).join("");
+
+    const questSel = document.getElementById("chatQuest");
+    const prevQ = questSel.value;
+    questSel.innerHTML = `<option value="">${tr("noQuestLink")}</option>` +
+      quests.map(q => `<option value="${esc(q.id)}">${esc(q.title)}</option>`).join("");
+    questSel.value = prevQ;
+
+    const msgs = getMessages();
+    const feed = document.getElementById("chatFeed");
+    if (!msgs.length) {
+      feed.innerHTML = `<div class="empty">${tr("emptyChat")}</div>`;
+      return;
+    }
+    feed.innerHTML = msgs.map(msg => {
+      const mLang = msg.lang || detectLang(msg.text);
+      const needsTr = autoTranslateOn && mLang !== currentLang;
+      const trText = needsTr ? autoTranslate(msg.text, mLang, currentLang) : "";
+      const qObj = msg.questId && byId[msg.questId] ? byId[msg.questId] : null;
+      const promptMsg = encodeURIComponent(
+        currentLang === "ko"
+          ? `릴레이션 채팅 메시지 자연스럽게 한국어로 번역해줘: ${msg.text}`
+          : `Please naturally translate this Relation chat message into English: ${msg.text}`
+      );
+      return `
+        <div class="chat-msg ${msg.senderId === activeMemberId ? "mine" : ""}">
+          <div class="chat-msg-top">
+            <span class="chat-sender">${esc(msg.senderName)} <span class="m-lang ${mLang === "ko" ? "ko" : ""}">${mLang.toUpperCase()}</span></span>
+            <span>${esc(msg.ts || "")}</span>
+          </div>
+          ${qObj ? `<div style="margin-bottom:4px"><button type="button" class="rel-chip" data-act="jump" data-target="${esc(qObj.id)}">↳ ${esc(qObj.title)}</button></div>` : ""}
+          <div class="chat-text">${esc(msg.text)}</div>
+          ${needsTr ? `
+            <div class="chat-tr">
+              <div>${esc(trText)}</div>
+              <div class="chat-tr-note">
+                <span>🌐 ${tr("autoTrBadge")}</span>
+                <a href="prompt:${promptMsg}">${tr("askAiTr")}</a>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }).join("");
+    feed.scrollTop = feed.scrollHeight;
+  }
+
   function renderRank(quests, byId) {
     const doneCnt = quests.filter(q => q.status === "done").length;
     const rate = quests.length ? Math.round((doneCnt / quests.length) * 100) : 0;
-    document.getElementById("statRate").textContent = `완료율 ${rate}%`;
+    document.getElementById("statRate").textContent = tr("rate")(rate);
 
     const projMap = {};
     quests.forEach(q => {
-      const k = q.project || "미분류";
+      const k = q.project || (currentLang === "ko" ? "미분류" : "General");
       if (!projMap[k]) projMap[k] = { xp: 0, max: 0 };
       projMap[k].xp += questXP(q);
       projMap[k].max += XP_MAP[q.rarity] || 60;
@@ -1802,11 +2708,10 @@ button:active { transform: scale(0.97); }
           <span style="text-align:right;font-family:var(--font-mono);color:var(--muted)">${val.xp}/${val.max}</span>
         </div>
       `;
-    }).join("") || `<div style="font-size:12px;color:var(--dim)">데이터 없음</div>`;
+    }).join("") || `<div style="font-size:12px;color:var(--dim)">${tr("noData")}</div>`;
 
-    // Relation SVG graph (clean node list)
     const edges = quests.filter(q => q.linkTo && byId[q.linkTo]);
-    document.getElementById("relEdgeBadge").textContent = `${edges.length}개 연결`;
+    document.getElementById("relEdgeBadge").textContent = tr("relEdge")(edges.length);
     document.getElementById("relMap").innerHTML = edges.length
       ? edges.map(e => `
           <div style="display:flex;align-items:center;gap:6px;padding:7px 4px;border-bottom:1px solid var(--line);font-size:12px">
@@ -1815,18 +2720,18 @@ button:active { transform: scale(0.97); }
             <span style="font-weight:700;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(e.title)}</span>
           </div>
         `).join("")
-      : `<div style="font-size:12px;color:var(--dim);text-align:center;padding:12px">퀘스트 편집에서 선행 퀘스트를 연결하면 여기에 관계도가 그려져요.</div>`;
+      : `<div style="font-size:12px;color:var(--dim);text-align:center;padding:12px">${tr("relMapEmpty")}</div>`;
 
-    // Achievements
     const xp = totalXP(quests);
     const streak = Number(localStorage.getItem(META_STREAK) || "0");
+    const labels = tr("achs");
     const achs = [
-      { n: "첫 클리어", d: "퀘스트 1개 완료", ok: doneCnt >= 1 },
-      { n: "관계의 설계자", d: "선행 연결 2건 이상", ok: edges.length >= 2 },
-      { n: "보스 사냥꾼", d: "MAIN 퀘스트 완료", ok: quests.some(q => q.rarity === "MAIN" && q.status === "done") },
-      { n: "연속 3일", d: "3일 연속 클리어", ok: streak >= 3 },
-      { n: "XP 300 돌파", d: "활동 점수 300+", ok: xp >= 300 },
-      { n: "완벽주의", d: "전체 완료율 80%+", ok: quests.length > 0 && rate >= 80 }
+      { n: labels[0][0], d: labels[0][1], ok: doneCnt >= 1 },
+      { n: labels[1][0], d: labels[1][1], ok: edges.length >= 2 },
+      { n: labels[2][0], d: labels[2][1], ok: quests.some(q => q.rarity === "MAIN" && q.status === "done") },
+      { n: labels[3][0], d: labels[3][1], ok: streak >= 3 },
+      { n: labels[4][0], d: labels[4][1], ok: xp >= 300 },
+      { n: labels[5][0], d: labels[5][1], ok: quests.length > 0 && rate >= 80 }
     ];
     const unlocked = achs.filter(a => a.ok).length;
     document.getElementById("achCount").textContent = `${unlocked} / ${achs.length}`;
@@ -1839,12 +2744,14 @@ button:active { transform: scale(0.97); }
   }
 
   function renderAll() {
+    applyStaticI18n();
     const quests = getAllQuests();
     const byId = Object.fromEntries(quests.map(q => [q.id, q]));
     renderHUD(quests);
     renderQuests(quests, byId);
     renderBoard(quests, byId);
     renderCalendar(quests, byId);
+    renderChatAndTeam(quests, byId);
     renderRank(quests, byId);
   }
 
@@ -1856,10 +2763,57 @@ button:active { transform: scale(0.97); }
     document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
   }
 
+  let editingDocIds = [];
+
+  function renderModalDocs() {
+    const el = document.getElementById("modalDocs");
+    el.innerHTML = editingDocIds.map(id => {
+      const doc = loadDocFile(id);
+      if (!doc) return "";
+      return `<span class="doc-chip">
+        <button type="button" data-act="preview-doc" data-doc="${esc(id)}" style="display:inline-flex;align-items:center;gap:4px;color:inherit;font-size:11px;min-height:22px">
+          <span class="m-lang">${docTypeIcon(doc.name)}</span>
+          <span class="doc-chip-name">${esc(doc.name)}</span>
+        </button>
+        <button type="button" class="doc-chip-x" data-act="del-modal-doc" data-doc="${esc(id)}">×</button>
+      </span>`;
+    }).join("");
+  }
+
+  function openPreview(docId) {
+    const doc = loadDocFile(docId);
+    if (!doc) return;
+    document.getElementById("previewTitle").textContent = doc.name;
+    const body = document.getElementById("previewBody");
+    const dl = document.getElementById("previewDownload");
+    if (doc.dataUrl) {
+      dl.href = doc.dataUrl;
+      dl.download = doc.name;
+      dl.style.display = "inline-flex";
+    } else {
+      dl.style.display = "none";
+    }
+    if (doc.previewKind === "image" && doc.dataUrl) {
+      body.innerHTML = `<img class="preview-img" src="${doc.dataUrl}" alt="${esc(doc.name)}">`;
+    } else if (doc.previewKind === "text") {
+      body.innerHTML = `<pre class="preview-text">${esc(doc.preview || "")}</pre>`;
+    } else if (doc.previewKind === "pdf" && doc.dataUrl) {
+      body.innerHTML = `<iframe class="preview-pdf" src="${doc.dataUrl}#page=1"></iframe><div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">${currentLang === "ko" ? "첫 페이지 단순 미리보기 (기기 환경에 따라 아래 원본 저장으로 열 수 있어요)" : "Simplified page 1 preview (use Save below if viewer is blank on device)"}</div>`;
+    } else {
+      body.innerHTML = `<div class="preview-doc-card">
+        <div style="font-size:28px;font-family:var(--font-mono);color:var(--cyan);font-weight:700">${docTypeIcon(doc.name)}</div>
+        <div style="font-weight:700;font-size:14px">${esc(doc.name)}</div>
+        <div style="font-size:12px;color:var(--muted)">${fmtBytes(doc.size)} · ${esc(doc.ext.toUpperCase())}</div>
+        <div style="font-size:11px;color:var(--dim);line-height:1.45">${currentLang === "ko" ? "Office/HWP/대용량 파일은 오프라인 환경에서 파일 정보 카드로 단순 미리보기를 제공합니다." : "Office/HWP/large files show a simplified summary card offline."}</div>
+      </div>`;
+    }
+    document.getElementById("previewBackdrop").classList.add("open");
+  }
+
   // Modal helpers
   function openModal(q, presetDate) {
     const all = getAllQuests();
-    document.getElementById("modalTitle").textContent = q ? "퀘스트 편집" : "새 퀘스트 등록";
+    document.getElementById("modalTitle").textContent = q ? tr("modalEdit") : tr("modalNew");
     document.getElementById("fId").value = q ? q.id : "";
     document.getElementById("fTitle").value = q ? q.title : "";
     document.getElementById("fProject").value = q ? (q.project || "") : "";
@@ -1869,9 +2823,16 @@ button:active { transform: scale(0.97); }
     document.getElementById("fDue").value = q ? (q.due || "") : (presetDate || selectedDate);
     document.getElementById("fNote").value = q ? (q.note || "") : "";
     document.getElementById("fSubs").value = q && q.subs ? q.subs.map(s => s.t).join("\n") : "";
+    editingDocIds = q && Array.isArray(q.docs) ? [...q.docs] : [];
+    document.getElementById("fFiles").value = "";
+    renderModalDocs();
+
+    document.getElementById("ownerPicks").innerHTML = getMembers().map(m =>
+      `<button type="button" class="owner-pick" data-act="pick-owner" data-name="${esc(m.name)}">+ ${esc(m.name)}</button>`
+    ).join("");
 
     const linkSel = document.getElementById("fLink");
-    linkSel.innerHTML = `<option value="">연결 없음</option>` +
+    linkSel.innerHTML = `<option value="">${currentLang === "ko" ? "연결 없음" : "No link"}</option>` +
       all.filter(x => !q || x.id !== q.id).map(x => `<option value="${esc(x.id)}">${esc(x.title)}</option>`).join("");
     linkSel.value = q && q.linkTo ? q.linkTo : "";
 
@@ -1939,6 +2900,7 @@ button:active { transform: scale(0.97); }
       due: document.getElementById("fDue").value,
       linkTo: document.getElementById("fLink").value,
       note: document.getElementById("fNote").value.trim(),
+      docs: [...editingDocIds],
       subs: lines.map(t => ({ t, d: Boolean(prevDoneMap[t]) }))
     };
     saveQuest(q);
@@ -1947,12 +2909,134 @@ button:active { transform: scale(0.97); }
     if (q.status === "done" && (!existing || existing.status !== "done")) {
       recordDoneStreak();
       playChime(true);
-      showToast(`퀘스트 클리어! +${XP_MAP[q.rarity]} XP`);
+      showToast(`CLEAR! +${XP_MAP[q.rarity]} XP`);
     } else {
       playChime(false);
-      showToast(existing ? "퀘스트 수정 완료" : "새 퀘스트 등록 완료");
+      showToast(existing ? tr("toastUpdated") : tr("toastSaved"));
     }
     closeModal();
+    renderAll();
+  });
+
+  document.getElementById("fFiles").addEventListener("change", async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    for (const file of files) {
+      const doc = await readFileAsDoc(file);
+      try {
+        saveDocFile(doc);
+        editingDocIds.push(doc.id);
+      } catch {
+        showToast(currentLang === "ko" ? "저장 공간이 부족해 일부 미리보기를 생략했어요" : "Storage full; skipped preview");
+      }
+    }
+    e.target.value = "";
+    renderModalDocs();
+  });
+
+  document.getElementById("btnClosePreview").addEventListener("click", () => document.getElementById("previewBackdrop").classList.remove("open"));
+  document.getElementById("btnClosePreview2").addEventListener("click", () => document.getElementById("previewBackdrop").classList.remove("open"));
+  document.getElementById("previewBackdrop").addEventListener("click", e => {
+    if (e.target.id === "previewBackdrop") e.target.classList.remove("open");
+  });
+
+  document.getElementById("btnLang").addEventListener("click", () => {
+    currentLang = currentLang === "ko" ? "en" : "ko";
+    sessionStorage.setItem("rel:lang", currentLang);
+    playChime(false);
+    renderAll();
+  });
+
+  document.getElementById("btnAutoTr").addEventListener("click", () => {
+    autoTranslateOn = !autoTranslateOn;
+    sessionStorage.setItem("rel:chat:auto", autoTranslateOn ? "1" : "0");
+    renderAll();
+  });
+
+  document.getElementById("chatSender").addEventListener("change", (e) => {
+    activeMemberId = e.target.value;
+    sessionStorage.setItem("rel:me", activeMemberId);
+    renderAll();
+  });
+
+  document.getElementById("inviteForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("mName").value.trim();
+    const role = document.getElementById("mRole").value.trim();
+    const lang = document.getElementById("mLang").value;
+    if (!name) return;
+    const m = { id: `m${Date.now()}`, name, role, lang };
+    saveMember(m);
+    document.getElementById("mName").value = "";
+    document.getElementById("mRole").value = "";
+    showToast(tr("toastMemberAdded")(name));
+    renderAll();
+  });
+
+  document.getElementById("btnCopyInvite").addEventListener("click", async () => {
+    const text = tr("inviteText")(tr("brandTitle"));
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(tr("toastInviteCopied"));
+    } catch {
+      showToast(tr("toastInviteFallback"));
+    }
+  });
+
+  function nowHM() {
+    const d = new Date();
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  document.getElementById("chatQuickRow").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-qstatus]");
+    if (!btn) return;
+    const qid = document.getElementById("chatQuest").value;
+    if (!qid) {
+      showToast(currentLang === "ko" ? "먼저 위에서 연결할 퀘스트를 선택해 주세요" : "Select a linked quest above first");
+      return;
+    }
+    const q = loadQuest(qid);
+    if (!q) return;
+    const nextSt = btn.dataset.qstatus;
+    q.status = nextSt;
+    saveQuest(q);
+    if (nextSt === "done") { recordDoneStreak(); playChime(true); } else { playChime(false); }
+    const sender = getMembers().find(m => m.id === activeMemberId) || { id: "m1", name: "나", lang: currentLang };
+    const text = currentLang === "ko"
+      ? `[상태 변경] "${q.title}" → ${statusLabel(nextSt)}`
+      : `[Status] "${q.title}" → ${statusLabel(nextSt)}`;
+    saveMessage({ id: `msg${Date.now()}`, senderId: sender.id, senderName: sender.name, lang: currentLang, text, questId: qid, ts: nowHM() });
+    showToast(text);
+    renderAll();
+  });
+
+  document.getElementById("chatForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = document.getElementById("chatInput");
+    const text = input.value.trim();
+    if (!text) return;
+    const sender = getMembers().find(m => m.id === activeMemberId) || { id: "m1", name: "나", lang: currentLang };
+    const questId = document.getElementById("chatQuest").value;
+    const msg = {
+      id: `msg${Date.now()}`,
+      senderId: sender.id,
+      senderName: sender.name,
+      lang: detectLang(text),
+      text,
+      questId,
+      ts: nowHM()
+    };
+    saveMessage(msg);
+    if (questId) {
+      const q = loadQuest(questId);
+      if (q) {
+        q.note = (q.note ? q.note + "\n" : "") + `[${msg.ts} ${sender.name}] ${text}`;
+        saveQuest(q);
+      }
+    }
+    input.value = "";
+    playChime(false);
     renderAll();
   });
 
@@ -1975,6 +3059,21 @@ button:active { transform: scale(0.97); }
     if (act === "edit") {
       const q = loadQuest(id);
       if (q) openModal(q);
+    } else if (act === "preview-doc") {
+      openPreview(btn.dataset.doc);
+    } else if (act === "del-modal-doc") {
+      const docId = btn.dataset.doc;
+      editingDocIds = editingDocIds.filter(x => x !== docId);
+      removeDocFile(docId);
+      renderModalDocs();
+    } else if (act === "del-member") {
+      deleteMember(id);
+      renderAll();
+    } else if (act === "pick-owner") {
+      const inp = document.getElementById("fOwner");
+      const cur = inp.value.trim();
+      const name = btn.dataset.name;
+      inp.value = cur ? (cur.includes(name) ? cur : `${cur} · ${name}`) : name;
     } else if (act === "sub") {
       const q = loadQuest(id);
       if (!q || !q.subs) return;
@@ -1994,7 +3093,7 @@ button:active { transform: scale(0.97); }
         showToast(`CLEAR! +${XP_MAP[q.rarity]} XP`);
       } else {
         playChime(false);
-        showToast(`${STATUS_LABEL[q.status]} 상태로 이동`);
+        showToast(`${statusLabel(q.status)}`);
       }
       renderAll();
     } else if (act === "jump") {
