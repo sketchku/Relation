@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/png" href="icon.png">
 <title>릴레이션</title>
 <style>
 /*
@@ -136,15 +137,23 @@ button:active { transform: scale(0.97); }
 }
 
 .brand-mark {
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--gold), #D97706);
-  color: #0F141B;
+  background: #0b1020;
+  border: 1px solid rgba(99, 210, 255, 0.35);
+  overflow: hidden;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(244, 185, 66, 0.25);
+  box-shadow: 0 4px 16px rgba(56, 189, 248, 0.22);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .brand-title {
@@ -707,21 +716,31 @@ button:active { transform: scale(0.97); }
 }
 
 .cal-day {
-  min-height: 52px;
+  min-height: 62px;
+  min-width: 0;
   border-radius: 10px;
   background: var(--surface-2);
   border: 1px solid transparent;
-  padding: 5px 3px;
+  padding: 4px 2px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 3px;
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
+  overflow: hidden;
+}
+
+.cal-day-num {
+  text-align: center;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .cal-day.other { opacity: 0.35; }
 .cal-day.today { border-color: var(--cyan); }
+.cal-day.today .cal-day-num { color: var(--cyan); }
 .cal-day.selected {
   background: var(--gold-soft);
   border-color: var(--gold);
@@ -729,23 +748,50 @@ button:active { transform: scale(0.97); }
   font-weight: 700;
 }
 
-.dots {
+.cal-chips {
   display: flex;
-  gap: 3px;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
 }
 
-.dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
+.cal-chip {
+  font-size: 9.5px;
+  line-height: 1.25;
+  font-weight: 600;
+  padding: 1px 3px;
+  border-radius: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+  letter-spacing: -0.02em;
 }
 
-.dot-MAIN { background: var(--gold); }
-.dot-SIDE { background: var(--cyan); }
-.dot-DAILY { background: var(--emerald); }
-.dot-done { opacity: 0.4; }
+.cal-chip-MAIN {
+  background: rgba(244, 185, 66, 0.2);
+  color: #FDE68A;
+}
+.cal-chip-SIDE {
+  background: rgba(56, 189, 248, 0.2);
+  color: #BAE6FD;
+}
+.cal-chip-DAILY {
+  background: rgba(52, 211, 153, 0.2);
+  color: #A7F3D0;
+}
+.cal-chip-done {
+  opacity: 0.45;
+  text-decoration: line-through;
+}
+
+.cal-more {
+  font-size: 9px;
+  line-height: 1;
+  color: var(--dim);
+  text-align: center;
+  font-weight: 600;
+}
 
 .cal-actions {
   display: grid;
@@ -1029,10 +1075,7 @@ button:active { transform: scale(0.97); }
     <div class="hud-top">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
-            <path d="M8.7 16.3 15.3 7.7M9 18h6"/>
-          </svg>
+          <img src="icon.png" alt="릴레이션">
         </div>
         <div>
           <div class="brand-title">릴레이션</div>
@@ -1703,10 +1746,22 @@ button:active { transform: scale(0.97); }
       const ds = `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const items = byDate[ds] || [];
       const cls = ["cal-day", other ? "other" : "", ds === today ? "today" : "", ds === selectedDate ? "selected" : ""].join(" ");
+      const headWord = (title) => {
+        const clean = String(title || "").replace(/^\[[^\]]*\]\s*/, "").replace(/^[^\w가-힣]+/, "").trim();
+        if (!clean) return "퀘스트";
+        const parts = clean.split(/\s+/);
+        let word = parts[0];
+        if (word.length <= 1 && parts[1]) word = parts[0] + parts[1];
+        return word.slice(0, 5);
+      };
+      const chips = items.slice(0, 2).map(q =>
+        `<span class="cal-chip cal-chip-${q.rarity} ${q.status === "done" ? "cal-chip-done" : ""}">${esc(headWord(q.title))}</span>`
+      ).join("");
+      const more = items.length > 2 ? `<span class="cal-more">+${items.length - 2}</span>` : "";
       cells.push(`
         <button type="button" class="${cls}" data-date="${ds}">
-          <span>${d}</span>
-          <div class="dots">${items.slice(0, 4).map(q => `<i class="dot dot-${q.rarity} ${q.status === "done" ? "dot-done" : ""}"></i>`).join("")}</div>
+          <span class="cal-day-num">${d}</span>
+          <div class="cal-chips">${chips}${more}</div>
         </button>
       `);
     }
