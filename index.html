@@ -1524,9 +1524,10 @@ button:active { transform: scale(0.97); }
             </div>
             <div class="q-actions">
               <button type="submit" class="btn-act btn-primary" id="btnInviteAdd">+ 담당자 초대</button>
-              <button type="button" class="btn-act btn-ghost" id="btnCopyInvite">초대 문구 복사</button>
+              <button type="button" class="btn-act btn-ghost" id="btnCopyInvite">초대 문구 보기</button>
             </div>
           </form>
+          <div id="inviteTextBox" style="display:none;margin-top:8px;padding:9px 10px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line-strong);font-size:12px;line-height:1.45;color:var(--text);user-select:text;-webkit-user-select:text"></div>
           <div style="font-size:11px;color:var(--muted);margin-top:8px;line-height:1.45" id="lblShareTip">
             함께 실시간으로 보려면 앱 상단 <b>⋯ → 공유</b>로 상대를 초대하세요.
           </div>
@@ -2973,14 +2974,11 @@ button:active { transform: scale(0.97); }
     renderAll();
   });
 
-  document.getElementById("btnCopyInvite").addEventListener("click", async () => {
-    const text = tr("inviteText")(tr("brandTitle"));
-    try {
-      await navigator.clipboard.writeText(text);
-      showToast(tr("toastInviteCopied"));
-    } catch {
-      showToast(tr("toastInviteFallback"));
-    }
+  document.getElementById("btnCopyInvite").addEventListener("click", () => {
+    const box = document.getElementById("inviteTextBox");
+    box.textContent = tr("inviteText")(tr("brandTitle"));
+    box.style.display = "block";
+    showToast(currentLang === "ko" ? "아래 문구를 길게 눌러 복사하세요!" : "Press and hold the text below to copy!");
   });
 
   function nowHM() {
