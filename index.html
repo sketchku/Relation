@@ -666,6 +666,85 @@ button:active { transform: scale(0.97); }
   color: var(--muted);
 }
 
+/* Done quests: collapsible group (list) + collapsible board column */
+.done-group {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.done-toggle {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--emerald);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: left;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.done-toggle:hover { border-color: var(--emerald); background: var(--surface-2); }
+.done-toggle-static { cursor: default; }
+.done-toggle-static:hover { border-color: var(--line); background: var(--surface); }
+.done-toggle .done-lbl { min-width: 0; overflow-wrap: anywhere; }
+
+.done-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s cubic-bezier(.22,1,.36,1), opacity 0.24s ease, visibility 0s linear 0.3s;
+}
+
+.done-collapse.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition: grid-template-rows 0.3s cubic-bezier(.22,1,.36,1), opacity 0.24s ease, visibility 0s;
+}
+
+.done-collapse-inner { min-height: 0; overflow: hidden; }
+.done-list { padding-top: 10px; }
+
+.col-toggle {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(52, 211, 153, 0.32);
+  color: var(--emerald);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.col-toggle:hover { border-color: var(--emerald); }
+.col-done:not(.is-open) { align-self: start; }
+.col-done:not(.is-open) .col-head { border-bottom: none; padding-bottom: 4px; }
+.board-done-list {
+  display: grid;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .done-collapse, .done-collapse.open { transition: none; }
+}
+
 /* Calendar view */
 .cal-box {
   background: var(--surface);
@@ -915,7 +994,7 @@ button:active { transform: scale(0.97); }
   background: var(--surface);
   border-top: 1px solid var(--line);
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 6px 8px calc(6px + var(--safe-b));
   z-index: 40;
 }
@@ -1373,6 +1452,200 @@ button:active { transform: scale(0.97); }
   padding: 18px 10px;
 }
 
+/* Pickle chat organizer bar & sheet */
+.pickle-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  text-align: left;
+  color: var(--text);
+  background:
+    radial-gradient(90% 170% at 0% 0%, var(--gold-soft), transparent 62%),
+    radial-gradient(85% 150% at 100% 100%, var(--cyan-soft), transparent 62%),
+    var(--surface);
+  border: 1px solid rgba(244, 185, 66, 0.42);
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.pickle-bar:active { transform: scale(0.99); border-color: var(--gold); }
+
+.pickle-bar-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(244, 185, 66, 0.35);
+  flex-shrink: 0;
+}
+
+.pickle-bar-txt { flex: 1; min-width: 0; display: block; }
+
+.pickle-bar-txt b {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.pickle-bar-txt small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 3px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pickle-bar-go {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pickle-chat-cta {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 8px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: var(--cyan-soft);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.pickle-lead {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 12px;
+}
+
+.pickle-actions { display: grid; gap: 8px; }
+
+.pickle-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.1s ease;
+}
+
+.pickle-action:active { transform: scale(0.985); border-color: var(--cyan); }
+
+.pickle-action-ic {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-3);
+}
+
+.pickle-action.pa-gold .pickle-action-ic { background: var(--gold-soft); border-color: rgba(244, 185, 66, 0.35); }
+.pickle-action.pa-cyan .pickle-action-ic { background: var(--cyan-soft); border-color: rgba(56, 189, 248, 0.35); }
+.pickle-action.pa-emerald .pickle-action-ic { background: var(--emerald-soft); border-color: rgba(52, 211, 153, 0.35); }
+.pickle-action.pa-violet .pickle-action-ic { background: var(--violet-soft); border-color: rgba(167, 139, 250, 0.35); }
+
+.pickle-action-body { flex: 1; min-width: 0; }
+
+.pickle-action-body b {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.pickle-action-body small {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.35;
+  margin-top: 2px;
+}
+
+.pickle-action-go {
+  color: var(--dim);
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.pickle-ctx {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px dashed var(--line-strong);
+}
+
+.pickle-ctx-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  letter-spacing: 0.04em;
+  margin-bottom: 4px;
+}
+
+.pickle-ctx-summary {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.pickle-ctx-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 10px;
+  border-radius: 11px;
+  background: var(--surface-3);
+  border: 1px solid var(--line-strong);
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pickle-ctx-btn:active { border-color: var(--cyan); }
+
+.pickle-ctx-note {
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.45;
+  margin-top: 7px;
+}
+
 /* Wide desktop layout */
 @media (min-width: 860px) {
   body { padding-bottom: 28px; }
@@ -1445,6 +1718,16 @@ button:active { transform: scale(0.97); }
       <div class="sum-box"><div class="sum-val" style="color:var(--emerald)" id="cntDone">0</div><div class="sum-lbl" id="lblDone">완료</div></div>
     </div>
   </header>
+
+  <!-- Pickle chat organizer entry (opens the static prompt-link sheet below) -->
+  <button type="button" class="pickle-bar" id="btnPickleOpen" aria-haspopup="dialog" aria-controls="pickleBackdrop">
+    <span class="pickle-bar-ic" aria-hidden="true">✨</span>
+    <span class="pickle-bar-txt">
+      <b id="lblPickleBar">피클로 정리</b>
+      <small id="lblPickleBarSub">대화로 퀘스트 추가 · 요약 · 진행 업데이트</small>
+    </span>
+    <span class="pickle-bar-go" aria-hidden="true">›</span>
+  </button>
 
   <!-- Desktop sticky nav lives cleanly inside .app visually via order? Keep fixed bottom on mobile -->
   <main>
@@ -1549,6 +1832,7 @@ button:active { transform: scale(0.97); }
             <button type="button" class="chat-quick-pill" data-qstatus="review">→ 검토</button>
             <button type="button" class="chat-quick-pill" data-qstatus="done">→ 완료</button>
           </div>
+          <button type="button" class="pickle-chat-cta" id="btnPickleOpenChat" aria-haspopup="dialog" aria-controls="pickleBackdrop">✨ <span id="lblPickleChatCta">피클로 대화식 정리 열기</span></button>
           <form id="chatForm" class="chat-compose">
             <input id="chatInput" placeholder="메시지 입력 (상대 언어로 자동번역)..." autocomplete="off">
             <button type="submit" class="hud-add" id="btnChatSend" style="min-height:44px;padding:0 16px">전송</button>
@@ -1692,6 +1976,53 @@ button:active { transform: scale(0.97); }
 
 <div class="toast" id="toast"></div>
 
+<!-- Pickle chat organizer sheet.
+     IMPORTANT: every prompt: link below is written statically in this file on purpose.
+     A mini-app only turns plain <a href> links that are in the page file into working links,
+     so do NOT move these anchors into script-built HTML. -->
+<div class="backdrop" id="pickleBackdrop">
+  <div class="sheet pickle-sheet" role="dialog" aria-modal="true" aria-labelledby="pickleSheetTitle">
+    <div class="sheet-head">
+      <div class="sheet-title" id="pickleSheetTitle">✨ 피클로 정리</div>
+      <button type="button" id="btnClosePickle" aria-label="닫기" style="width:40px;min-height:40px;font-size:20px;color:var(--muted)">×</button>
+    </div>
+    <p class="pickle-lead" id="lblPickleLead">아래에서 고르면 피클 채팅이 열려요. 말을 마치면 메인 AI가 이 보드에 바로 반영해요.</p>
+    <div class="pickle-actions">
+      <a class="pickle-action pa-gold" href="prompt:릴레이션 미니앱에 새 퀘스트를 대화로 정리해서 추가해 줘. 내가 할 일 내용을 말하면 제목·담당·기간·단계를 나눠서 넣어 줘.">
+        <span class="pickle-action-ic" aria-hidden="true">➕</span>
+        <span class="pickle-action-body"><b id="lblPa1">대화로 퀘스트 추가</b><small id="lblPa1s">할 일을 말하면 제목·담당·기간·단계로 나눠 등록</small></span>
+        <span class="pickle-action-go" aria-hidden="true">›</span>
+      </a>
+      <a class="pickle-action pa-cyan" href="prompt:릴레이션 미니앱에 지금 들어 있는 퀘스트들을 읽고 마감 임박순·우선순위로 깔끔하게 요약 정리해 줘.">
+        <span class="pickle-action-ic" aria-hidden="true">🧹</span>
+        <span class="pickle-action-body"><b id="lblPa2">지금 퀘스트 정리·요약</b><small id="lblPa2s">마감 임박순·우선순위로 깔끔하게</small></span>
+        <span class="pickle-action-go" aria-hidden="true">›</span>
+      </a>
+      <a class="pickle-action pa-emerald" href="prompt:릴레이션 미니앱에서 지금 진행 중인 퀘스트 상태를 대화로 업데이트할게. 어떤 것들이 남아 있는지 먼저 알려 줘.">
+        <span class="pickle-action-ic" aria-hidden="true">✅</span>
+        <span class="pickle-action-body"><b id="lblPa3">진행 상황 업데이트</b><small id="lblPa3s">남은 퀘스트를 먼저 확인하고 상태를 대화로 변경</small></span>
+        <span class="pickle-action-go" aria-hidden="true">›</span>
+      </a>
+      <a class="pickle-action pa-violet" href="prompt:릴레이션 미니앱에 붙여 넣은 메모나 대화 내용을 보고 실행할 퀘스트들로 쪼개서 등록해 줘.">
+        <span class="pickle-action-ic" aria-hidden="true">📝</span>
+        <span class="pickle-action-body"><b id="lblPa4">회의/메모 → 퀘스트 분해</b><small id="lblPa4s">붙여 넣은 메모·대화를 실행 퀘스트로 쪼개서 등록</small></span>
+        <span class="pickle-action-go" aria-hidden="true">›</span>
+      </a>
+      <a class="pickle-action pa-gold" href="prompt:릴레이션 미니앱 기준으로 오늘 먼저 챙겨야 할 퀘스트와 다음 행동을 짧게 브리핑해 줘.">
+        <span class="pickle-action-ic" aria-hidden="true">📅</span>
+        <span class="pickle-action-body"><b id="lblPa5">오늘 할 일 브리핑</b><small id="lblPa5s">오늘 먼저 챙길 퀘스트와 다음 행동 짧게</small></span>
+        <span class="pickle-action-go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <div class="pickle-ctx">
+      <div class="pickle-ctx-label" id="lblPickleCtxLabel">지금 보고 있는 화면</div>
+      <div class="pickle-ctx-summary" id="pickleCtxSummary">-</div>
+      <button type="button" class="pickle-ctx-btn" id="btnPickleCtxSave">📎 이 화면 상황 저장해 두기</button>
+      <div class="pickle-ctx-note" id="lblPickleCtxNote">탭할 때만 저장돼요. 저장해 두면 피클이 지금 화면(필터·최근 본 퀘스트·마지막 채팅)을 참고해요.</div>
+    </div>
+  </div>
+</div>
+
 <script>
 (() => {
   const PREFIX = "rel:q:";
@@ -1706,6 +2037,8 @@ button:active { transform: scale(0.97); }
   const MSG_PREFIX = "rel:msg:";
   const MSG_ORDER = "rel:msgs:order";
   const MSG_SEEDED = "rel:msgs:seeded:v1";
+  const CHAT_DRAFT_KEY = "rel:chat_draft";
+  const DONE_COLLAPSED_KEY = "rel:doneCollapsed";
 
   const XP_MAP = { MAIN: 120, SIDE: 60, DAILY: 25 };
   const STATUS_ORDER = ["todo", "doing", "review", "done"];
@@ -1739,6 +2072,9 @@ button:active { transform: scale(0.97); }
       emptyDay: "이 날짜에 잡힌 퀘스트가 없어요.",
       emptyList: "조건에 맞는 퀘스트가 없어요.<br>상단 <b>+ 새 퀘스트</b>로 바로 추가해 보세요!",
       emptyCol: "비어 있음",
+      doneQuests: n => `완료된 퀘스트 (${n}건)`,
+      doneShow: "펼쳐보기 ▾",
+      doneHide: "접기 ▴",
       dateUnset: "날짜 미정",
       linkedTag: "↳ 연결",
       prereq: t => `↳ 선행: ${t}`,
@@ -1796,6 +2132,25 @@ button:active { transform: scale(0.97); }
       toastMemberAdded: n => `${n}님을 팀에 추가했어요`,
       toastInviteCopied: "초대 문구를 복사했어요! ⋯ → 공유 링크와 함께 보내세요.",
       toastInviteFallback: "앱 상단 ⋯ → 공유에서 초대 링크를 보내 주세요!",
+      pickleBar: "피클로 정리",
+      pickleBarSub: "대화로 퀘스트 추가 · 요약 · 진행 업데이트",
+      pickleChatCta: "피클로 대화식 정리 열기",
+      pickleTitle: "✨ 피클로 정리",
+      pickleLead: "아래에서 고르면 피클 채팅이 열려요. 말을 마치면 메인 AI가 이 보드에 바로 반영해요.",
+      pa1: "대화로 퀘스트 추가",
+      pa1s: "할 일을 말하면 제목·담당·기간·단계로 나눠 등록",
+      pa2: "지금 퀘스트 정리·요약",
+      pa2s: "마감 임박순·우선순위로 깔끔하게",
+      pa3: "진행 상황 업데이트",
+      pa3s: "남은 퀘스트를 먼저 확인하고 상태를 대화로 변경",
+      pa4: "회의/메모 → 퀘스트 분해",
+      pa4s: "붙여 넣은 메모·대화를 실행 퀘스트로 쪼개서 등록",
+      pa5: "오늘 할 일 브리핑",
+      pa5s: "오늘 먼저 챙길 퀘스트와 다음 행동 짧게",
+      pickleCtxLabel: "지금 보고 있는 화면",
+      pickleCtxSave: "📎 이 화면 상황 저장해 두기",
+      pickleCtxNote: "탭할 때만 저장돼요. 저장해 두면 피클이 지금 화면(필터·최근 본 퀘스트·마지막 채팅)을 참고해요.",
+      toastCtxSaved: "화면 상황을 저장했어요",
       inviteText: n => `[릴레이션] "${n}" 워크스페이스에 초대합니다! 앱에서 공유 링크를 열어 담당 퀘스트와 자동번역 채팅으로 함께 진행해요.`
     },
     en: {
@@ -1821,6 +2176,9 @@ button:active { transform: scale(0.97); }
       emptyDay: "No quests scheduled for this date.",
       emptyList: "No matching quests.<br>Tap <b>+ New Quest</b> above to add one!",
       emptyCol: "Empty",
+      doneQuests: n => `Completed quests (${n})`,
+      doneShow: "Show ▾",
+      doneHide: "Hide ▴",
       dateUnset: "No due date",
       linkedTag: "↳ Linked",
       prereq: t => `↳ Prereq: ${t}`,
@@ -1878,6 +2236,25 @@ button:active { transform: scale(0.97); }
       toastMemberAdded: n => `Added ${n} to the team`,
       toastInviteCopied: "Invite copied! Send it with your ⋯ → Share link.",
       toastInviteFallback: "Use ⋯ → Share at the top to send the invite link!",
+      pickleBar: "Organize with Pickle",
+      pickleBarSub: "Add · summarize · update quests by chat",
+      pickleChatCta: "Open Pickle chat organizer",
+      pickleTitle: "✨ Organize with Pickle",
+      pickleLead: "Pick one below to open Pickle chat. When you're done, the main AI updates this board for you.",
+      pa1: "Add quests by chat",
+      pa1s: "Tell me the task; it becomes title · owner · due · stage",
+      pa2: "Tidy up & summarize quests",
+      pa2s: "Sorted by due date and priority",
+      pa3: "Update progress",
+      pa3s: "Show what's left first, then change status by chat",
+      pa4: "Notes → quest breakdown",
+      pa4s: "Split pasted notes or chat into actionable quests",
+      pa5: "Today's briefing",
+      pa5s: "What to tackle first today and next actions",
+      pickleCtxLabel: "Current screen",
+      pickleCtxSave: "📎 Save this screen's context",
+      pickleCtxNote: "Saved only when tapped. Pickle then uses your current filter, last quest and last chat as context.",
+      toastCtxSaved: "Screen context saved",
       inviteText: n => `[Relation] You're invited to "${n}"! Open the shared link to collaborate on quests and chat with auto-translation.`
     }
   };
@@ -2307,6 +2684,8 @@ button:active { transform: scale(0.97); }
   // UI state (device-only in sessionStorage)
   let currentTab = sessionStorage.getItem("rel:tab") || "quests";
   let currentFilter = sessionStorage.getItem("rel:filter") || "ALL";
+  // Completed quests collapse state: device-only UI state, collapsed unless explicitly opened ("0").
+  let doneCollapsed = sessionStorage.getItem(DONE_COLLAPSED_KEY) !== "0";
   let calYear = new Date().getFullYear();
   let calMonth = new Date().getMonth();
   let selectedDate = todayStr();
@@ -2376,6 +2755,25 @@ button:active { transform: scale(0.97); }
     document.getElementById("lblFOwner").textContent = tr("lblFOwner");
     document.getElementById("btnDelete").textContent = tr("delBtn");
     document.querySelector("#questForm button[type='submit']").textContent = tr("saveBtn");
+    document.getElementById("lblPickleBar").textContent = tr("pickleBar");
+    document.getElementById("lblPickleBarSub").textContent = tr("pickleBarSub");
+    document.getElementById("lblPickleChatCta").textContent = tr("pickleChatCta");
+    document.getElementById("pickleSheetTitle").textContent = tr("pickleTitle");
+    document.getElementById("lblPickleLead").textContent = tr("pickleLead");
+    document.getElementById("lblPa1").textContent = tr("pa1");
+    document.getElementById("lblPa1s").textContent = tr("pa1s");
+    document.getElementById("lblPa2").textContent = tr("pa2");
+    document.getElementById("lblPa2s").textContent = tr("pa2s");
+    document.getElementById("lblPa3").textContent = tr("pa3");
+    document.getElementById("lblPa3s").textContent = tr("pa3s");
+    document.getElementById("lblPa4").textContent = tr("pa4");
+    document.getElementById("lblPa4s").textContent = tr("pa4s");
+    document.getElementById("lblPa5").textContent = tr("pa5");
+    document.getElementById("lblPa5s").textContent = tr("pa5s");
+    document.getElementById("lblPickleCtxLabel").textContent = tr("pickleCtxLabel");
+    document.getElementById("btnPickleCtxSave").textContent = tr("pickleCtxSave");
+    document.getElementById("lblPickleCtxNote").textContent = tr("pickleCtxNote");
+    if (document.getElementById("pickleBackdrop").classList.contains("open")) renderPickleCtx();
   }
 
   function isOverdue(q) {
@@ -2474,6 +2872,32 @@ button:active { transform: scale(0.97); }
     `;
   }
 
+  function doneToggleLabel(n, open) {
+    return `✅ ${tr("doneQuests")(n)} · ${open ? tr("doneHide") : tr("doneShow")}`;
+  }
+
+  function doneGroupHTML(doneList, byId, staticOpen) {
+    const n = doneList.length;
+    if (!n) return "";
+    const open = staticOpen || !doneCollapsed;
+    const head = staticOpen
+      ? `<div class="done-toggle done-toggle-static"><span class="done-lbl">✅ ${esc(tr("doneQuests")(n))}</span></div>`
+      : `<button type="button" class="done-toggle" data-act="toggle-done" data-done-count="${n}" aria-expanded="${open}" aria-controls="doneCollapse">
+          <span class="done-lbl">${esc(doneToggleLabel(n, open))}</span>
+        </button>`;
+    return `
+      <section class="done-group ${staticOpen ? "is-static" : ""}" aria-label="${esc(tr("doneQuests")(n))}">
+        ${head}
+        <div class="done-collapse ${open ? "open" : ""}" id="doneCollapse">
+          <div class="done-collapse-inner">
+            <div class="quest-list done-list">
+              ${doneList.map(q => questCardHTML(q, byId)).join("")}
+            </div>
+          </div>
+        </div>
+      </section>`;
+  }
+
   function renderQuests(quests, byId) {
     const kw = (document.getElementById("searchInput").value || "").trim().toLowerCase();
     const list = quests.filter(q => {
@@ -2497,7 +2921,29 @@ button:active { transform: scale(0.97); }
       el.innerHTML = `<div class="empty">${tr("emptyList")}</div>`;
       return;
     }
-    el.innerHTML = list.map(q => questCardHTML(q, byId)).join("");
+    // The 완료 filter was chosen explicitly: show completed quests open, never collapsed.
+    const doneOnly = currentFilter === "DONE";
+    const active = doneOnly ? [] : list.filter(q => q.status !== "done");
+    const done = list.filter(q => q.status === "done");
+    el.innerHTML = active.map(q => questCardHTML(q, byId)).join("") + doneGroupHTML(done, byId, doneOnly);
+  }
+
+  function boardCardHTML(q, byId) {
+    const cls = q.rarity === "MAIN" ? "b-main" : q.rarity === "DAILY" ? "b-daily" : "b-side";
+    const hasLink = q.linkTo && byId[q.linkTo];
+    return `
+      <button type="button" class="b-card" data-act="edit" data-id="${esc(q.id)}">
+        <div class="q-badges" style="margin:0">
+          <span class="badge ${cls}">${q.rarity}</span>
+          ${hasLink ? `<span class="badge b-proj">${tr("linkedTag")}</span>` : ""}
+        </div>
+        <div class="b-card-title">${esc(q.title)}</div>
+        <div class="b-card-foot">
+          <span>${esc(q.due || tr("dateUnset"))}</span>
+          <span style="color:var(--gold);font-family:var(--font-mono)">+${XP_MAP[q.rarity]}</span>
+        </div>
+      </button>
+    `;
   }
 
   function renderBoard(quests, byId) {
@@ -2507,32 +2953,61 @@ button:active { transform: scale(0.97); }
     const grid = document.getElementById("boardGrid");
     grid.innerHTML = STATUS_ORDER.map(st => {
       const items = quests.filter(q => q.status === st);
+      const body = items.length ? items.map(q => boardCardHTML(q, byId)).join("")
+        : `<div style="font-size:12px;color:var(--dim);padding:12px 4px;text-align:center">${tr("emptyCol")}</div>`;
+      if (st !== "done") {
+        return `
+          <div class="col">
+            <div class="col-head">
+              <span>${statusLabel(st)}</span>
+              <span class="col-cnt">${items.length}</span>
+            </div>
+            ${body}
+          </div>
+        `;
+      }
+      const open = !doneCollapsed;
       return `
-        <div class="col">
+        <div class="col col-done ${open ? "is-open" : ""}">
           <div class="col-head">
             <span>${statusLabel(st)}</span>
             <span class="col-cnt">${items.length}</span>
           </div>
-          ${items.length ? items.map(q => {
-            const cls = q.rarity === "MAIN" ? "b-main" : q.rarity === "DAILY" ? "b-daily" : "b-side";
-            const hasLink = q.linkTo && byId[q.linkTo];
-            return `
-              <button type="button" class="b-card" data-act="edit" data-id="${esc(q.id)}">
-                <div class="q-badges" style="margin:0">
-                  <span class="badge ${cls}">${q.rarity}</span>
-                  ${hasLink ? `<span class="badge b-proj">${tr("linkedTag")}</span>` : ""}
-                </div>
-                <div class="b-card-title">${esc(q.title)}</div>
-                <div class="b-card-foot">
-                  <span>${esc(q.due || tr("dateUnset"))}</span>
-                  <span style="color:var(--gold);font-family:var(--font-mono)">+${XP_MAP[q.rarity]}</span>
-                </div>
-              </button>
-            `;
-          }).join("") : `<div style="font-size:12px;color:var(--dim);padding:12px 4px;text-align:center">${tr("emptyCol")}</div>`}
+          ${items.length ? `
+            <button type="button" class="col-toggle" data-act="toggle-done" aria-expanded="${open}" aria-controls="boardDoneCollapse">
+              <span class="done-lbl">${esc(open ? tr("doneHide") : tr("doneShow"))}</span>
+            </button>
+            <div class="done-collapse ${open ? "open" : ""}" id="boardDoneCollapse">
+              <div class="done-collapse-inner">
+                <div class="board-done-list">${body}</div>
+              </div>
+            </div>
+          ` : body}
         </div>
       `;
     }).join("");
+  }
+
+  function applyDoneUI() {
+    const open = !doneCollapsed;
+    document.querySelectorAll(".done-collapse").forEach(el => {
+      if (el.closest(".done-group.is-static")) return;
+      el.classList.toggle("open", open);
+    });
+    document.querySelectorAll("#boardGrid .col-done").forEach(el => el.classList.toggle("is-open", open));
+    document.querySelectorAll('[data-act="toggle-done"]').forEach(btn => {
+      btn.setAttribute("aria-expanded", String(open));
+      const lbl = btn.querySelector(".done-lbl");
+      if (!lbl) return;
+      const cnt = btn.dataset.doneCount;
+      lbl.textContent = cnt ? doneToggleLabel(Number(cnt), open) : (open ? tr("doneHide") : tr("doneShow"));
+    });
+  }
+
+  function toggleDoneCollapsed() {
+    doneCollapsed = !doneCollapsed;
+    sessionStorage.setItem(DONE_COLLAPSED_KEY, doneCollapsed ? "1" : "0");
+    applyDoneUI();
   }
 
   function buildICS(quests) {
@@ -2838,11 +3313,75 @@ button:active { transform: scale(0.97); }
     linkSel.value = q && q.linkTo ? q.linkTo : "";
 
     document.getElementById("btnDelete").style.display = q ? "inline-flex" : "none";
+    if (q) sessionStorage.setItem("rel:focus", q.id);
     document.getElementById("modalBackdrop").classList.add("open");
   }
 
   function closeModal() {
     document.getElementById("modalBackdrop").classList.remove("open");
+  }
+
+  // ---- Pickle chat organizer sheet (the prompt: anchors live statically in the HTML) ----
+  function pickleCtxSnapshot() {
+    const quests = getAllQuests();
+    const focusId = sessionStorage.getItem("rel:focus");
+    const focus = focusId ? quests.find(q => q.id === focusId) : null;
+    const msgs = getMessages();
+    const last = msgs.length ? msgs[msgs.length - 1] : null;
+    const counts = {
+      total: quests.length,
+      todo: quests.filter(q => q.status === "todo").length,
+      doing: quests.filter(q => q.status === "doing").length,
+      review: quests.filter(q => q.status === "review").length,
+      done: quests.filter(q => q.status === "done").length,
+      overdue: quests.filter(isOverdue).length
+    };
+    return {
+      savedAt: new Date().toISOString(),
+      tab: currentTab,
+      filter: currentFilter,
+      search: (document.getElementById("searchInput").value || "").trim(),
+      focusQuest: focus ? { id: focus.id, title: focus.title, status: focus.status, due: focus.due || "" } : null,
+      counts,
+      quests: quests.map(q => ({
+        id: q.id,
+        title: q.title,
+        status: q.status,
+        due: q.due || "",
+        rarity: q.rarity,
+        project: q.project || "",
+        owner: q.owner || "",
+        subsDone: (q.subs || []).filter(s => s.d).length,
+        subsTotal: (q.subs || []).length
+      })),
+      lastChat: last ? `${last.senderName || ""}: ${String(last.text || "").slice(0, 160)}` : ""
+    };
+  }
+
+  function renderPickleCtx() {
+    const el = document.getElementById("pickleCtxSummary");
+    if (!el) return;
+    const snap = pickleCtxSnapshot();
+    const c = snap.counts;
+    const filterLabels = I18N[currentLang].filters;
+    const openCnt = c.todo + c.doing + c.review;
+    const parts = currentLang === "ko"
+      ? [`퀘스트 ${c.total}개`, `미완료 ${openCnt}개(진행 ${c.doing}·검토 ${c.review}·대기 ${c.todo})`, `완료 ${c.done}개`]
+      : [`${c.total} quests`, `open ${openCnt} (doing ${c.doing} · review ${c.review} · todo ${c.todo})`, `done ${c.done}`];
+    if (c.overdue) parts.push(currentLang === "ko" ? `기한 지남 ${c.overdue}개` : `${c.overdue} overdue`);
+    parts.push((currentLang === "ko" ? "필터 " : "filter ") + (filterLabels[snap.filter] || snap.filter));
+    if (snap.search) parts.push(`${currentLang === "ko" ? "검색" : "search"} "${snap.search}"`);
+    if (snap.focusQuest) parts.push((currentLang === "ko" ? "최근 본 퀘스트 " : "last focus ") + snap.focusQuest.title);
+    el.textContent = parts.join(" · ");
+  }
+
+  function openPickleSheet() {
+    renderPickleCtx();
+    document.getElementById("pickleBackdrop").classList.add("open");
+  }
+
+  function closePickleSheet() {
+    document.getElementById("pickleBackdrop").classList.remove("open");
   }
 
   // Events
@@ -3054,7 +3593,9 @@ button:active { transform: scale(0.97); }
     const act = btn.dataset.act;
     const id = btn.dataset.id;
 
-    if (act === "edit") {
+    if (act === "toggle-done") {
+      toggleDoneCollapsed();
+    } else if (act === "edit") {
       const q = loadQuest(id);
       if (q) openModal(q);
     } else if (act === "preview-doc") {
@@ -3095,6 +3636,7 @@ button:active { transform: scale(0.97); }
       }
       renderAll();
     } else if (act === "jump") {
+      sessionStorage.setItem("rel:focus", btn.dataset.target);
       switchTab("quests");
       currentFilter = "ALL";
       document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === "ALL"));
@@ -3110,11 +3652,45 @@ button:active { transform: scale(0.97); }
     }
   });
 
+  // Pickle chat organizer sheet events
+  document.getElementById("btnPickleOpen").addEventListener("click", openPickleSheet);
+  document.getElementById("btnPickleOpenChat").addEventListener("click", openPickleSheet);
+  document.getElementById("btnClosePickle").addEventListener("click", closePickleSheet);
+  document.getElementById("pickleBackdrop").addEventListener("click", e => {
+    if (e.target.id === "pickleBackdrop") closePickleSheet();
+    // A static prompt: link was tapped: let the app show its prompt sheet over the page
+    // (never preventDefault here), and fold our own sheet away underneath it.
+    if (e.target.closest && e.target.closest("a.pickle-action")) closePickleSheet();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closePickleSheet();
+  });
+  document.getElementById("btnPickleCtxSave").addEventListener("click", () => {
+    // Written ONLY on this explicit tap (never on page load), into its own key.
+    try {
+      localStorage.setItem(CHAT_DRAFT_KEY, JSON.stringify(pickleCtxSnapshot()));
+      sessionStorage.setItem("rel:pickle:reopen", "1");
+      sessionStorage.setItem("rel:pickle:toast", "1");
+      showToast(tr("toastCtxSaved"));
+    } catch {
+      showToast(currentLang === "ko" ? "저장하지 못했어요" : "Could not save");
+    }
+  });
+
   // Boot
   ensureSeed();
   document.querySelectorAll("#filterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.filter === currentFilter));
   switchTab(currentTab);
   renderAll();
+  // If saving the context reloaded this page, reopen the sheet so the next tap is one away.
+  if (sessionStorage.getItem("rel:pickle:reopen")) {
+    sessionStorage.removeItem("rel:pickle:reopen");
+    openPickleSheet();
+  }
+  if (sessionStorage.getItem("rel:pickle:toast")) {
+    sessionStorage.removeItem("rel:pickle:toast");
+    showToast(tr("toastCtxSaved"));
+  }
 })();
 </script>
 </body>
